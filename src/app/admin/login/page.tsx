@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ShieldCheck, Lock, Mail, ArrowRight, KeyRound } from "lucide-react";
+import { ShieldCheck, Lock, Mail, ArrowRight } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -37,12 +37,6 @@ export default function AdminLoginPage() {
       setError("Error de conexión al intentar iniciar sesión.");
       setLoading(false);
     }
-  }
-
-  function fillDemoAccount(demoEmail: string, demoPassword: string) {
-    setEmail(demoEmail);
-    setPassword(demoPassword);
-    setError(null);
   }
 
   return (
@@ -130,42 +124,6 @@ export default function AdminLoginPage() {
               {loading ? "Verificando..." : "Ingresar al Panel"}
               <ArrowRight className="h-4 w-4" />
             </button>
-
-            {/* Quick Dev / Seed Helper */}
-            <div className="rounded-sm border border-blue-100 bg-[#F4F7FB] p-4">
-              <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0039A6]">
-                <KeyRound className="h-3.5 w-3.5" />
-                Cuentas iniciales precargadas
-              </p>
-              <div className="mt-3 grid gap-2">
-                <button
-                  type="button"
-                  onClick={() => fillDemoAccount("admin@ingeula.org", "IngeULA2026!")}
-                  className="flex flex-col items-start rounded-sm border border-slate-200 bg-white px-3 py-2 text-left transition-colors hover:border-[#0039A6]"
-                >
-                  <span className="text-xs font-bold text-[#001A4D]">
-                    Super Administrador (Todas las escuelas + Usuarios)
-                  </span>
-                  <span className="text-[11px] text-slate-500">
-                    admin@ingeula.org · IngeULA2026!
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    fillDemoAccount("electrica@ingeula.org", "Electrica2026!")
-                  }
-                  className="flex flex-col items-start rounded-sm border border-slate-200 bg-white px-3 py-2 text-left transition-colors hover:border-[#0039A6]"
-                >
-                  <span className="text-xs font-bold text-[#001A4D]">
-                    Admin Escuela de Eléctrica (Solo sección Eléctrica)
-                  </span>
-                  <span className="text-[11px] text-slate-500">
-                    electrica@ingeula.org · Electrica2026!
-                  </span>
-                </button>
-              </div>
-            </div>
 
             <div className="text-center">
               <Link
