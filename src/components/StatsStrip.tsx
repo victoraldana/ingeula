@@ -3,8 +3,8 @@ import { FACULTY_METRICS } from "@/data/faculty";
 export function StatsStrip() {
   return (
     <section
-      id="facultad"
-      aria-label="Indicadores de la Facultad de Ingeniería ULA"
+      id="resumen"
+      aria-label="Resumen de servicios de IngeULA"
       className="border-b border-slate-200 bg-white"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

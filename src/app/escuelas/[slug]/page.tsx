@@ -11,10 +11,13 @@ import {
   Sparkles,
   CheckCircle2,
   FolderKanban,
+  CalendarClock,
+  FileCheck2,
 } from "lucide-react";
 import { ENGINEERING_SCHOOLS, getSchoolBySlug } from "@/data/schools";
 import { getScopeContent } from "@/lib/db";
 import { SchoolDynamicContent } from "@/components/SchoolDynamicContent";
+import { SchoolSchedulePlannerSection } from "@/components/SchoolSchedulePlannerSection";
 
 export const dynamic = "force-dynamic";
 
@@ -35,8 +38,8 @@ export async function generateMetadata({
   }
 
   return {
-    title: school.name,
-    description: school.summary,
+    title: `${school.name} · Repositorio y Horarios`,
+    description: `Repositorio estudiantil, flujogramas, avisos y sección de Planificador de Horarios para ${school.name} en IngeULA.`,
   };
 }
 
@@ -70,12 +73,12 @@ export default async function SchoolDetailPage({ params }: SchoolPageProps) {
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-blue-200 transition-colors hover:text-white"
           >
             <ArrowLeft className="h-4 w-4" />
-            Todas las Escuelas
+            Todos los Repositorios de Escuelas
           </Link>
 
           <div className="mt-6 max-w-3xl">
             <span className="inline-block rounded-sm bg-white/15 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-100 backdrop-blur-sm">
-              {school.code} · Facultad de Ingeniería ULA
+              {school.code} · Repositorio Estudiantil IngeULA
             </span>
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
               {school.name}
@@ -84,7 +87,7 @@ export default async function SchoolDetailPage({ params }: SchoolPageProps) {
               {school.summary}
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-4 text-sm">
+            <div className="mt-8 flex flex-wrap gap-3 text-sm">
               <div className="inline-flex items-center gap-2 rounded-sm border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-sm">
                 <GraduationCap className="h-4 w-4 text-blue-300" />
                 <span>
@@ -97,74 +100,123 @@ export default async function SchoolDetailPage({ params }: SchoolPageProps) {
                   Duración: <strong className="font-semibold">{school.duration}</strong>
                 </span>
               </div>
+              <a
+                href="#planificador-horarios"
+                className="inline-flex items-center gap-2 rounded-sm bg-[#0039A6] px-4 py-2 font-bold text-white transition-colors hover:bg-[#0047CC]"
+              >
+                <CalendarClock className="h-4 w-4" />
+                Ir al Planificador de Horarios
+              </a>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Quick Anchor Bar */}
+      <div className="border-b border-slate-200 bg-[#F8FAFC]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-3 text-xs font-bold sm:px-6 lg:px-8">
+          <span className="mr-2 uppercase tracking-wider text-slate-400">
+            Secciones {school.code}:
+          </span>
+          <a
+            href="#repositorio-dinamico"
+            className="rounded-sm bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200 transition-colors hover:text-[#0039A6] hover:ring-[#0039A6]/40"
+          >
+            Avisos y Recursos
+          </a>
+          <a
+            href="#planificador-horarios"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-[#EBF2FF] px-3 py-1.5 text-[#0039A6] ring-1 ring-[#0039A6]/20 transition-colors hover:bg-[#0039A6] hover:text-white"
+          >
+            <CalendarClock className="h-3.5 w-3.5" />
+            Planificador de Horarios (Próx.)
+          </a>
+          <a
+            href="#informacion-escuela"
+            className="rounded-sm bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200 transition-colors hover:text-[#0039A6] hover:ring-[#0039A6]/40"
+          >
+            Áreas y Departamentos
+          </a>
+          <Link
+            href="/tramites-orefi"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200 transition-colors hover:text-[#0039A6] hover:ring-[#0039A6]/40"
+          >
+            <FileCheck2 className="h-3.5 w-3.5 text-[#0039A6]" />
+            Trámites OREFI 24/7
+          </Link>
+        </div>
+      </div>
+
       {/* Main Content Grid */}
-      <section className="bg-white py-16 lg:py-20">
+      <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          {/* Left Column: Dynamic Content + Mission, Focus Areas, Departments */}
+          {/* Left Column: Dynamic Repository + Schedule Planner Section + Reference Info */}
           <div className="space-y-12 lg:col-span-8">
-            <SchoolDynamicContent
-              schoolShortName={school.shortName}
-              posts={posts}
-              resources={resources}
-              videos={videos}
-            />
-
-            {/* Mission */}
-            <div>
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#0039A6]">
-                Identidad de la Escuela
-              </span>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#001A4D]">
-                Propósito y Enfoque Académico
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-600">
-                {school.mission}
-              </p>
+            <div id="repositorio-dinamico" className="scroll-mt-28">
+              <SchoolDynamicContent
+                schoolShortName={school.shortName}
+                posts={posts}
+                resources={resources}
+                videos={videos}
+              />
             </div>
 
-            {/* Focus Areas */}
-            <div>
-              <h3 className="text-xl font-bold tracking-tight text-[#001A4D]">
-                Áreas de Especialización
-              </h3>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                {school.focusAreas.map((area) => (
-                  <div
-                    key={area}
-                    className="flex items-start gap-3 rounded-md border border-slate-200 bg-[#F8FAFC] p-4"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0039A6]" />
-                    <span className="text-sm font-semibold text-slate-800">{area}</span>
-                  </div>
-                ))}
+            {/* Dedicated Schedule & Prerequisite Planner Section for this School */}
+            <SchoolSchedulePlannerSection school={school} />
+
+            {/* Reference School Info */}
+            <div id="informacion-escuela" className="scroll-mt-28 space-y-10">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#0039A6]">
+                  Información de Referencia · {school.code}
+                </span>
+                <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#001A4D]">
+                  Perfil y Enfoque de la Carrera
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-slate-600">
+                  {school.mission}
+                </p>
               </div>
-            </div>
 
-            {/* Departments */}
-            <div>
-              <div className="flex items-center gap-2">
-                <Building className="h-5 w-5 text-[#0039A6]" />
+              {/* Focus Areas */}
+              <div>
                 <h3 className="text-xl font-bold tracking-tight text-[#001A4D]">
-                  Estructura Departamental
+                  Áreas de Especialización
                 </h3>
+                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {school.focusAreas.map((area) => (
+                    <div
+                      key={area}
+                      className="flex items-start gap-3 rounded-md border border-slate-200 bg-[#F8FAFC] p-4"
+                    >
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0039A6]" />
+                      <span className="text-sm font-semibold text-slate-800">{area}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="mt-5 space-y-4">
-                {school.departments.map((dept) => (
-                  <div
-                    key={dept.name}
-                    className="rounded-md border border-slate-200 bg-white p-5 transition-colors hover:border-[#0039A6]/40"
-                  >
-                    <h4 className="text-base font-bold text-[#001A4D]">{dept.name}</h4>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                      {dept.focus}
-                    </p>
-                  </div>
-                ))}
+
+              {/* Departments */}
+              <div>
+                <div className="flex items-center gap-2">
+                  <Building className="h-5 w-5 text-[#0039A6]" />
+                  <h3 className="text-xl font-bold tracking-tight text-[#001A4D]">
+                    Departamentos de la Escuela
+                  </h3>
+                </div>
+                <div className="mt-5 space-y-4">
+                  {school.departments.map((dept) => (
+                    <div
+                      key={dept.name}
+                      className="rounded-md border border-slate-200 bg-white p-5 transition-colors hover:border-[#0039A6]/40"
+                    >
+                      <h4 className="text-base font-bold text-[#001A4D]">{dept.name}</h4>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                        {dept.focus}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -172,14 +224,14 @@ export default async function SchoolDetailPage({ params }: SchoolPageProps) {
             <div className="rounded-md border border-[#0039A6]/20 bg-[#F4F7FB] p-7">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#0039A6]">
                 <FolderKanban className="h-4 w-4" />
-                <span>Espacio preparado para futuras secciones</span>
+                <span>Hoja de ruta estudiantil</span>
               </div>
               <h3 className="mt-2 text-xl font-extrabold text-[#001A4D]">
-                Próximos módulos de {school.name}
+                Próximas herramientas para {school.name}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Esta sección del portal irá incorporando gradualmente recursos propios de la
-                escuela para estudiantes, docentes y egresados:
+                Este espacio irá sumando módulos enfocados en facilitar el día a día de
+                los estudiantes de {school.shortName}:
               </p>
               <div className="mt-6 grid gap-4 sm:grid-cols-3">
                 {school.futureModules.map((mod) => (
@@ -205,8 +257,30 @@ export default async function SchoolDetailPage({ params }: SchoolPageProps) {
             </div>
           </div>
 
-          {/* Right Sidebar: Career Paths & Other Schools */}
+          {/* Right Sidebar: OREFI Quick Card, Career Paths & Other Schools */}
           <aside className="space-y-8 lg:col-span-4">
+            {/* OREFI 24/7 Sidebar Callout */}
+            <div className="rounded-md border border-[#0039A6]/25 bg-[#001A4D] p-6 text-white">
+              <div className="inline-flex items-center gap-1.5 rounded-sm bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-blue-200">
+                <FileCheck2 className="h-3.5 w-3.5" />
+                OREFI 24/7 · Proyectado
+              </div>
+              <h3 className="mt-3 text-lg font-bold text-white">
+                Trámites Estudiantiles
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-blue-100/85">
+                Consulta el catálogo proyectado de solicitudes digitales OREFI:
+                constancias, retiros, adiciones, paralelos y revisión de prelaciones.
+              </p>
+              <Link
+                href="/tramites-orefi"
+                className="mt-4 inline-flex items-center gap-2 rounded-sm bg-white px-4 py-2 text-xs font-bold text-[#001A4D] transition-colors hover:bg-blue-50"
+              >
+                Ver trámites OREFI
+                <ArrowRight className="h-3.5 w-3.5 text-[#0039A6]" />
+              </Link>
+            </div>
+
             <div className="rounded-md border border-slate-200 bg-[#F8FAFC] p-6">
               <div className="flex items-center gap-2">
                 <Briefcase className="h-5 w-5 text-[#0039A6]" />
@@ -227,7 +301,7 @@ export default async function SchoolDetailPage({ params }: SchoolPageProps) {
 
             <div className="rounded-md border border-slate-200 bg-white p-6">
               <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-slate-400">
-                Otras Escuelas IngeULA
+                Otras Escuelas en IngeULA
               </h3>
               <div className="mt-4 space-y-2">
                 {otherSchools.map((other) => (

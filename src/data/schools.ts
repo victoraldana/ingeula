@@ -81,18 +81,18 @@ export const ENGINEERING_SCHOOLS: EngineeringSchool[] = [
     ],
     futureModules: [
       {
-        title: "Pensum y Malla Curricular Interactiva",
-        description: "Mapa de prelaciones, electivas por opción y programas sinópticos descargables.",
-        status: "En preparación",
-      },
-      {
-        title: "Laboratorios y Grupos de Investigación",
-        description: "Directorio de laboratorios de cómputo, control y centros de investigación.",
+        title: "Planificador de Horarios y Prelaciones",
+        description: "Armado de horario preliminar con la oferta de EIS, detección de colisiones y chequeo de prelaciones.",
         status: "Próximamente",
       },
       {
-        title: "Proyectos de Grado y Repositorio",
-        description: "Catálogo destacado de tesis, proyectos estudiantiles y vinculación tecnológica.",
+        title: "Repositorio de Flujogramas y Guías",
+        description: "Pensum actualizado, programas sinópticos, parciales de referencia y material de apoyo.",
+        status: "En preparación",
+      },
+      {
+        title: "Solicitudes OREFI de Sistemas",
+        description: "Guías de recaudos y futuras planillas digitales para paralelos, retiros y casos especiales.",
         status: "Próximamente",
       },
     ],
@@ -141,18 +141,18 @@ export const ENGINEERING_SCHOOLS: EngineeringSchool[] = [
     ],
     futureModules: [
       {
-        title: "Pensum y Especialidades",
-        description: "Detalle de asignaturas troncales, prácticas de laboratorio y áreas electivas.",
-        status: "En preparación",
-      },
-      {
-        title: "Laboratorios de Alta Tensión y Electrónica",
-        description: "Guías de práctica, equipamiento y normativas de seguridad.",
+        title: "Planificador de Horarios y Prelaciones",
+        description: "Armado de horario preliminar con la oferta de EIE, control de choques y validación de prelaciones.",
         status: "Próximamente",
       },
       {
-        title: "Boletines y Calendario de Escuela",
-        description: "Anuncios académicos, asesorías, inscripciones y horarios.",
+        title: "Flujogramas, Guías y Prácticas",
+        description: "Repositorio descargable de pensum, guías de laboratorio y material técnico de apoyo.",
+        status: "En preparación",
+      },
+      {
+        title: "Solicitudes OREFI de Eléctrica",
+        description: "Requisitos claros y futuras planillas digitales para retiros, adiciones y casos especiales.",
         status: "Próximamente",
       },
     ],
@@ -201,18 +201,18 @@ export const ENGINEERING_SCHOOLS: EngineeringSchool[] = [
     ],
     futureModules: [
       {
-        title: "Plan de Estudios y Normativas",
-        description: "Malla curricular, prelaciones y biblioteca de normas estructurales y viales.",
-        status: "En preparación",
-      },
-      {
-        title: "Laboratorios de Materiales, Suelos e Hidráulica",
-        description: "Servicios técnicos, ensayos y vinculación con investigación aplicada.",
+        title: "Planificador de Horarios y Prelaciones",
+        description: "Armado de horario preliminar con la oferta de EIC, control de colisiones y chequeo de prelaciones.",
         status: "Próximamente",
       },
       {
-        title: "Pasantías y Proyectos Comunitarios",
-        description: "Oportunidades de prácticas profesionales e iniciativas de impacto regional.",
+        title: "Flujogramas, Normas y Material de Apoyo",
+        description: "Malla curricular descargable, normas técnicas de referencia y guías de asignaturas.",
+        status: "En preparación",
+      },
+      {
+        title: "Solicitudes OREFI de Civil",
+        description: "Guías de recaudos y futuras solicitudes 24/7 para constancias, paralelos y cambios.",
         status: "Próximamente",
       },
     ],
@@ -261,18 +261,18 @@ export const ENGINEERING_SCHOOLS: EngineeringSchool[] = [
     ],
     futureModules: [
       {
-        title: "Pensum y Talleres de Manufactura",
-        description: "Estructura curricular, talleres prácticos y programas de asignaturas.",
-        status: "En preparación",
-      },
-      {
-        title: "Laboratorios de Termofluidos y Materiales",
-        description: "Fichas técnicas de laboratorios y proyectos experimentales.",
+        title: "Planificador de Horarios y Prelaciones",
+        description: "Armado de horario preliminar con la oferta de EIM, detección de choques y validación de prelaciones.",
         status: "Próximamente",
       },
       {
-        title: "Vinculación Industrial y Egresados",
-        description: "Red de colaboración con la industria y mentoría profesional.",
+        title: "Repositorio de Flujogramas y Guías",
+        description: "Pensum, programas de asignaturas y material de apoyo para talleres y laboratorios.",
+        status: "En preparación",
+      },
+      {
+        title: "Solicitudes OREFI de Mecánica",
+        description: "Orientación de trámites estudiantiles y futuras planillas en línea 24/7.",
         status: "Próximamente",
       },
     ],
@@ -321,18 +321,18 @@ export const ENGINEERING_SCHOOLS: EngineeringSchool[] = [
     ],
     futureModules: [
       {
-        title: "Pensum y Plantas Piloto",
-        description: "Ruta académica completa, electivas técnicas y prácticas de planta piloto.",
-        status: "En preparación",
-      },
-      {
-        title: "Laboratorios de Investigación Química",
-        description: "Información de grupos como FIRP, catálisis, alimentos y ambiente.",
+        title: "Planificador de Horarios y Prelaciones",
+        description: "Armado de horario preliminar con la oferta de EIQ, control de colisiones y validación de prelaciones.",
         status: "Próximamente",
       },
       {
-        title: "Eventos, Jornadas y Publicaciones",
-        description: "Seminarios técnicos, congresos y producción científica de la escuela.",
+        title: "Flujogramas y Guías de Procesos",
+        description: "Malla curricular descargable, electivas técnicas y material de referencia para laboratorios.",
+        status: "En preparación",
+      },
+      {
+        title: "Solicitudes OREFI de Química",
+        description: "Recaudos actualizados y futuras solicitudes digitales 24/7 para casos estudiantiles.",
         status: "Próximamente",
       },
     ],
@@ -381,18 +381,18 @@ export const ENGINEERING_SCHOOLS: EngineeringSchool[] = [
     ],
     futureModules: [
       {
-        title: "Pensum y Prácticas de Campo",
-        description: "Malla curricular interactiva, prelaciones y cronograma de salidas geológicas en los Andes.",
-        status: "En preparación",
-      },
-      {
-        title: "Laboratorios de Petrografía y Geomecánica",
-        description: "Colecciones litológicas, ensayos de rocas y grupos de investigación como TERRA y GIGA.",
+        title: "Planificador de Horarios y Prelaciones",
+        description: "Armado de horario preliminar con la oferta de EIG, detección de choques y chequeo de prelaciones.",
         status: "Próximamente",
       },
       {
-        title: "Cartografía, Tesis y Publicaciones",
-        description: "Repositorio de mapas geológicos, proyectos de grado y boletines de la escuela.",
+        title: "Flujogramas, Mapas y Guías de Campo",
+        description: "Malla curricular descargable, cronogramas de salidas de campo y recursos de apoyo.",
+        status: "En preparación",
+      },
+      {
+        title: "Solicitudes OREFI de Geológica",
+        description: "Guías de requisitos y futuras planillas digitales 24/7 para trámites de la escuela.",
         status: "Próximamente",
       },
     ],

@@ -207,4 +207,18 @@ D:\ingeula\
     (EIG, `/escuelas/geologica`) en `src/data/schools.ts`, `src/lib/types.ts`,
     `src/lib/db.ts`, `src/data/faculty.ts`, navegacion, hero, directorio, panel
     administrador (RBAC y uploads) y fotografia editorial `public/images/school-geologica.jpg`.
+- 2026-12-01 (Reposicionamiento Estudiantil, OREFI 24/7 y Planificador por Escuela):
+  * Cambio de enfoque integral: IngeULA deja de presentarse como "portal oficial
+    de la Facultad de Ingenieria" para posicionarse de forma transparente como
+    una plataforma estudiantil independiente de tramites, medio de informacion,
+    repositorio de escuelas y herramientas academicas (con aviso claro en barra
+    superior, hero, seccion Acerca y footer).
+  * Nuevo modulo y pagina dedicada `/tramites-orefi` (`src/data/orefi.ts`,
+    `src/components/OrefiProceduresSection.tsx`, `src/app/tramites-orefi/page.tsx`)
+    con catalogo proyectado de tramites presenciales de la OREFI a digitalizar
+    para operar como oficina 24/7 y hoja de ruta en 3 fases.
+  * Nueva seccion dedicada de Planificador de Horarios y Validador de Prelaciones
+    en fase "Proximamente / Seccion reservada" (sin logica interactiva aun) en
+    la landing (`SchedulePlannerPreviewSection.tsx`) y dentro de CADA escuela
+    (`/escuelas/[slug]#planificador-horarios` via `SchoolSchedulePlannerSection.tsx`).
 ================================================================================

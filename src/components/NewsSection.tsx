@@ -34,10 +34,10 @@ export function NewsSection({ dynamicPosts = [] }: NewsSectionProps) {
           <div>
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#0039A6]">
               <Newspaper className="h-4 w-4" />
-              IngeULA Conecta
+              Medio de Información Estudiantil
             </span>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#001A4D] sm:text-4xl">
-              Actualidad y Novedades de la Facultad
+              Cartelera Informativa y Avisos
             </h2>
           </div>
           <Link

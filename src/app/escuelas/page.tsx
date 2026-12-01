@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, GraduationCap, Clock, Layers } from "lucide-react";
+import {
+  ArrowRight,
+  GraduationCap,
+  Clock,
+  Layers,
+  CalendarClock,
+} from "lucide-react";
 import { ENGINEERING_SCHOOLS } from "@/data/schools";
 
 export const metadata: Metadata = {
-  title: "Escuelas de Ingeniería",
+  title: "Repositorio de Escuelas",
   description:
-    "Directorio oficial de las seis escuelas de la Facultad de Ingeniería ULA: Sistemas, Eléctrica, Civil, Mecánica, Química y Geológica.",
+    "Acceso al repositorio estudiantil, flujogramas, avisos y sección de Planificador de Horarios de las seis escuelas de Ingeniería ULA.",
 };
 
 export default function EscuelasIndexPage() {
@@ -16,16 +22,15 @@ export default function EscuelasIndexPage() {
       <section className="bg-[#001A4D] py-16 text-white lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-blue-300">
-            <GraduationCap className="h-4 w-4" />
-            <span>Oferta Académica · FI-ULA</span>
+            <Layers className="h-4 w-4" />
+            <span>Repositorio Estudiantil · 6 Escuelas</span>
           </div>
           <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
-            Escuelas de Ingeniería ULA
+            Escuelas de Ingeniería en IngeULA
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-blue-100/85">
-            Explora nuestras seis escuelas académicas. Cada sección está diseñada como un
-            espacio independiente preparado para albergar pensum, departamentos, laboratorios,
-            noticias y recursos especializados.
+            Selecciona tu escuela para consultar avisos, descargar flujogramas y PDFs, ver
+            videos de apoyo y acceder a la sección dedicada al Planificador de Horarios.
           </p>
         </div>
       </section>
@@ -74,7 +79,7 @@ export default function EscuelasIndexPage() {
                   <div className="mt-5">
                     <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
                       <Layers className="h-3.5 w-3.5" />
-                      Áreas clave
+                      Áreas de referencia
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {school.focusAreas.map((area) => (
@@ -89,16 +94,24 @@ export default function EscuelasIndexPage() {
                   </div>
                 </div>
 
-                <div className="mt-7 border-t border-slate-100 pt-5">
+                <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5">
                   <Link
                     href={`/escuelas/${school.slug}`}
                     className="inline-flex items-center gap-2 rounded-sm bg-[#0039A6] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#002B7F]"
                   >
-                    Entrar a la Escuela de{" "}
+                    Ir al repositorio de{" "}
                     {school.slug === "geologica"
                       ? "Ingeniería Geológica"
                       : school.shortName}
                     <ArrowRight className="h-4 w-4" />
+                  </Link>
+
+                  <Link
+                    href={`/escuelas/${school.slug}#planificador-horarios`}
+                    className="inline-flex items-center gap-2 rounded-sm border border-slate-200 bg-[#F8FAFC] px-4 py-2.5 text-sm font-bold text-[#001A4D] transition-colors hover:border-[#0039A6] hover:text-[#0039A6]"
+                  >
+                    <CalendarClock className="h-4 w-4 text-[#0039A6]" />
+                    Planificador de Horarios
                   </Link>
                 </div>
               </div>

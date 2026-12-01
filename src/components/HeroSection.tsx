@@ -42,7 +42,7 @@ export function HeroSection() {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Destacados de la Facultad de Ingeniería ULA"
+      aria-label="Destacados de la plataforma estudiantil IngeULA"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onKeyDown={(e) => {
@@ -197,7 +197,7 @@ export function HeroSection() {
         {/* Bottom Quick-Access Strip for the 6 Schools */}
         <div className="mt-10 border-t border-white/15 pt-7">
           <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-blue-200/85">
-            Acceso directo por Escuela de Ingeniería
+            Acceso directo al repositorio y planificador por escuela
           </p>
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
             {ENGINEERING_SCHOOLS.map((school) => (

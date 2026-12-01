@@ -11,6 +11,7 @@ import {
   FlaskConical,
   Mountain,
   Layers,
+  CalendarClock,
 } from "lucide-react";
 import { ENGINEERING_SCHOOLS, type SchoolSlug } from "@/data/schools";
 
@@ -39,15 +40,15 @@ export function SchoolsShowcase() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#0039A6]">
               <Layers className="h-4 w-4" />
-              Oferta Académica · Pregrado
+              Repositorio Estudiantil · 6 Escuelas
             </span>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#001A4D] sm:text-4xl">
-              Nuestras Escuelas de Ingeniería
+              Espacios y Repositorios por Escuela
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Seis escuelas con identidad propia, rigor académico y proyección internacional.
-              Cada sección está estructurada para crecer con información detallada, pensum,
-              laboratorios y proyectos de su comunidad.
+              Cada escuela cuenta con su propio espacio para centralizar flujogramas,
+              documentos PDF, avisos relevantes, videos de apoyo y su sección dedicada al
+              futuro Planificador de Horarios.
             </p>
           </div>
 
@@ -55,7 +56,7 @@ export function SchoolsShowcase() {
             href="/escuelas"
             className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-[#0039A6] transition-colors hover:text-[#001A4D]"
           >
-            Ver comparativa y directorio completo
+            Ver directorio completo de escuelas
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -108,7 +109,7 @@ export function SchoolsShowcase() {
                   isSingleFocus ? "grid lg:grid-cols-12" : "flex flex-col"
                 }`}
               >
-                {/* School Editorial Photo */}
+                {/* School Photo */}
                 <div
                   className={`relative overflow-hidden bg-slate-900 ${
                     isSingleFocus ? "lg:col-span-5" : "aspect-[16/10]"
@@ -125,7 +126,7 @@ export function SchoolsShowcase() {
                     {school.code}
                   </div>
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-medium text-blue-100">
-                    <span>{school.degreeTitle}</span>
+                    <span>Repositorio + Horarios</span>
                     <span className="rounded bg-white/15 px-2 py-0.5 backdrop-blur-sm">
                       {school.duration}
                     </span>
@@ -142,32 +143,38 @@ export function SchoolsShowcase() {
                     {school.name}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    {school.summary}
+                    {school.tagline}
                   </p>
 
-                  {/* Focus Areas */}
+                  {/* Available & Upcoming Highlights */}
                   <div className="mt-5 flex flex-wrap gap-1.5">
-                    {school.focusAreas.slice(0, isSingleFocus ? 4 : 3).map((area) => (
-                      <span
-                        key={area}
-                        className="rounded-sm bg-[#F4F7FB] px-2.5 py-1 text-[11px] font-semibold text-slate-700"
-                      >
-                        {area}
-                      </span>
-                    ))}
+                    <span className="rounded-sm bg-[#EBF2FF] px-2.5 py-1 text-[11px] font-semibold text-[#0039A6]">
+                      Avisos y Flujogramas
+                    </span>
+                    <span className="rounded-sm bg-[#F4F7FB] px-2.5 py-1 text-[11px] font-semibold text-slate-700">
+                      PDFs y Videos
+                    </span>
+                    <span className="rounded-sm bg-[#F4F7FB] px-2.5 py-1 text-[11px] font-semibold text-slate-700">
+                      Planificador (Próx.)
+                    </span>
                   </div>
 
-                  {/* Footer CTA */}
-                  <div className="mt-auto border-t border-slate-100 pt-5">
+                  {/* Footer CTAs */}
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
                     <Link
                       href={`/escuelas/${school.slug}`}
                       className="inline-flex items-center gap-2 text-sm font-bold text-[#0039A6] transition-colors hover:text-[#001A4D]"
                     >
-                      Ir a la sección de{" "}
-                      {school.slug === "geologica"
-                        ? "Ingeniería Geológica"
-                        : school.shortName}
+                      Entrar al repositorio
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
+
+                    <Link
+                      href={`/escuelas/${school.slug}#planificador-horarios`}
+                      className="inline-flex items-center gap-1.5 rounded-sm bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 transition-colors hover:bg-[#EBF2FF] hover:text-[#0039A6]"
+                    >
+                      <CalendarClock className="h-3.5 w-3.5" />
+                      Horarios
                     </Link>
                   </div>
                 </div>
@@ -175,29 +182,29 @@ export function SchoolsShowcase() {
             );
           })}
 
-          {/* Institutional Overview Callout Banner (full width under balanced 6-card grid) */}
+          {/* Student Platform Callout Banner */}
           {selectedSlug === "all" && (
             <div className="flex flex-col justify-between gap-6 rounded-md bg-gradient-to-br from-[#001A4D] via-[#002B7F] to-[#0039A6] p-7 text-white shadow-lg md:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:p-8">
               <div className="max-w-3xl">
                 <span className="inline-block rounded-sm bg-white/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-blue-100">
-                  Ecosistema en Crecimiento
+                  Ecosistema Estudiantil Modular
                 </span>
                 <h3 className="mt-3 text-2xl font-extrabold leading-snug tracking-tight">
-                  Una plataforma pensada para crecer con cada escuela.
+                  Un solo lugar para recursos por escuela, trámites OREFI y horarios.
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-blue-100/90">
-                  IngeULA nace como un portal modular: cada escuela incorporará progresivamente
-                  su malla curricular, laboratorios, docentes, noticias, eventos y recursos
-                  académicos descargables.
+                  Cada escuela cuenta con administradores propios para publicar avisos,
+                  subir flujogramas/PDFs y videos, y prepara el terreno para el
+                  Planificador de Horarios y las solicitudes digitales OREFI 24/7.
                 </p>
               </div>
 
-              <div className="shrink-0">
+              <div className="flex shrink-0 flex-wrap gap-3">
                 <Link
-                  href="/escuelas"
+                  href="/tramites-orefi"
                   className="inline-flex items-center gap-2 rounded-sm bg-white px-5 py-3 text-sm font-bold text-[#001A4D] transition-colors hover:bg-blue-50"
                 >
-                  Explorar el mapa de escuelas
+                  Ver Trámites OREFI
                   <ArrowRight className="h-4 w-4 text-[#0039A6]" />
                 </Link>
               </div>

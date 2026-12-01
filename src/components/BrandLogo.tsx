@@ -12,9 +12,9 @@ export function BrandLogo({ variant = "dark", compact = false }: BrandLogoProps)
     <Link
       href="/"
       className="group inline-flex items-center gap-3 focus:outline-none"
-      aria-label="IngeULA - Facultad de Ingeniería Universidad de Los Andes"
+      aria-label="IngeULA - Plataforma Estudiantil de Trámites y Repositorio FI-ULA"
     >
-      {/* Official Facultad de Ingeniería ULA ("fi") Emblem */}
+      {/* Emblem */}
       <div
         className={`relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-sm transition-transform duration-200 group-hover:scale-[1.03] ${
           isLight
@@ -24,7 +24,7 @@ export function BrandLogo({ variant = "dark", compact = false }: BrandLogoProps)
       >
         <img
           src="/images/logo-fi-ula.png"
-          alt="Logo Facultad de Ingeniería ULA"
+          alt="Emblema IngeULA"
           className="h-full w-full object-contain"
         />
       </div>
@@ -41,11 +41,11 @@ export function BrandLogo({ variant = "dark", compact = false }: BrandLogoProps)
         </div>
         {!compact && (
           <span
-            className={`mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${
+            className={`mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] ${
               isLight ? "text-blue-100/80" : "text-slate-500"
             }`}
           >
-            Facultad de Ingeniería · ULA
+            Trámites y Repositorio Estudiantil
           </span>
         )}
       </div>

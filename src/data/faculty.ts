@@ -33,205 +33,162 @@ export interface NewsItem {
   featured?: boolean;
 }
 
-export interface AcademicStage {
-  step: string;
-  title: string;
-  description: string;
-  highlights: string[];
-}
-
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    id: "facultad-ingenieria",
-    shortLabel: "Facultad",
-    badge: "Universidad de Los Andes · Facultad de Ingeniería",
-    title: "Ingeniería con rigor científico que transforma el futuro desde los Andes.",
+    id: "centro-estudiantil",
+    shortLabel: "IngeULA",
+    badge: "Plataforma Estudiantil Independiente · Comunidad FI-ULA",
+    title: "Trámites estudiantiles, información y repositorio de escuelas en un solo lugar.",
     description:
-      "Bienvenido a IngeULA, el portal de la Facultad de Ingeniería de la ULA. Explora información general de la facultad y descubre nuestras seis escuelas: Sistemas, Eléctrica, Civil, Mecánica, Química y Geológica.",
+      "IngeULA no es el portal oficial de la Facultad: es una plataforma creada para apoyar a los estudiantes de Ingeniería ULA con avisos, repositorios por escuela, trámites OREFI 24/7 (en proyección) y herramientas de planificación académica.",
     image: "/images/hero-campus.jpg",
     imageAlt:
-      "Campus de la Facultad de Ingeniería ULA rodeado de los Andes en Mérida",
+      "Entorno universitario en La Hechicera, Mérida, sede de la comunidad estudiantil de Ingeniería ULA",
     primaryCta: {
-      label: "Conoce nuestras escuelas",
+      label: "Repositorio por Escuela",
       href: "/#escuelas",
     },
     secondaryCta: {
-      label: "Sobre la Facultad",
-      href: "/#modelo-academico",
+      label: "Ver Trámites OREFI 24/7",
+      href: "/tramites-orefi",
     },
   },
   {
-    id: "seis-escuelas",
-    shortLabel: "Escuelas",
-    badge: "Oferta Académica · 6 Escuelas de Pregrado",
-    title: "Seis escuelas con identidad propia, pensum riguroso y proyección global.",
+    id: "orefi-digital",
+    shortLabel: "OREFI 24/7",
+    badge: "En Proyección · Digitalización de Trámites OREFI",
+    title: "Hacia una oficina de trámites OREFI abierta 24/7 para los estudiantes.",
     description:
-      "Cada escuela de ingeniería cuenta con su propio espacio dedicado en IngeULA para centralizar áreas de especialización, departamentos, laboratorios y futuros recursos estudiantiles.",
-    image: "/images/school-sistemas.jpg",
-    imageAlt:
-      "Estudiantes de Ingeniería ULA colaborando en laboratorio de computación y sistemas",
-    primaryCta: {
-      label: "Explorar directorio de escuelas",
-      href: "/escuelas",
-    },
-    secondaryCta: {
-      label: "Ver Ingeniería de Sistemas",
-      href: "/escuelas/sistemas",
-    },
-  },
-  {
-    id: "investigacion-laboratorios",
-    shortLabel: "Investigación",
-    badge: "Laboratorios y Ciencia Aplicada · FI-ULA",
-    title: "Formación experimental, innovación tecnológica y vinculación con la industria.",
-    description:
-      "Desde sistemas eléctricos de potencia y estructuras sismorresistentes hasta procesos químicos, geomecánica y manufactura avanzada, nuestra formación combina teoría y laboratorio.",
-    image: "/images/school-electrica.jpg",
-    imageAlt:
-      "Laboratorio de Ingeniería Eléctrica y automatización en la Facultad de Ingeniería ULA",
-    primaryCta: {
-      label: "Investigación y laboratorios",
-      href: "/#investigacion",
-    },
-    secondaryCta: {
-      label: "Ver Ingeniería Eléctrica",
-      href: "/escuelas/electrica",
-    },
-  },
-  {
-    id: "actualidad-hechicera",
-    shortLabel: "Actualidad",
-    badge: "Núcleo La Hechicera · Mérida, Venezuela",
-    title: "Actualidad académica, anuncios y vida universitaria en la Facultad.",
-    description:
-      "Mantente al día con los anuncios institucionales, actividades académicas, eventos de escuelas y novedades de la comunidad de ingeniería ulandina.",
+      "Proyectamos digitalizar las solicitudes que hoy requieren presencia en taquilla de la OREFI: constancias, retiros, casos especiales y seguimiento en línea, con guías claras de requisitos.",
     image: "/images/school-civil.jpg",
     imageAlt:
-      "Estudiantes y proyectos en la Facultad de Ingeniería ULA, Núcleo La Hechicera",
+      "Estudiantes de Ingeniería ULA organizando trámites y documentación académica",
     primaryCta: {
-      label: "Ver actualidad y novedades",
+      label: "Explorar Trámites OREFI",
+      href: "/tramites-orefi",
+    },
+    secondaryCta: {
+      label: "Cómo funcionará",
+      href: "/#tramites-orefi",
+    },
+  },
+  {
+    id: "planificador-horarios",
+    shortLabel: "Horarios",
+    badge: "Próximamente · Herramienta por Escuela",
+    title: "Planificador de horarios preliminares con detección de colisiones y prelaciones.",
+    description:
+      "Cada escuela contará con su propia sección de planificación: al publicarse la oferta de materias podrás armar tu horario preliminar, evitar choques de hora y verificar si cumples las prelaciones.",
+    image: "/images/school-sistemas.jpg",
+    imageAlt:
+      "Estudiantes planificando asignaturas y horarios académicos en computadora",
+    primaryCta: {
+      label: "Ver herramienta de horarios",
+      href: "/#herramientas",
+    },
+    secondaryCta: {
+      label: "Ir a mi Escuela",
+      href: "/escuelas",
+    },
+  },
+  {
+    id: "repositorio-escuelas",
+    shortLabel: "Repositorio",
+    badge: "Medio de Información · 6 Escuelas de Ingeniería",
+    title: "Flujogramas, PDFs, comunicados y material clave organizado por escuela.",
+    description:
+      "Consulta el espacio dedicado de Sistemas, Eléctrica, Civil, Mecánica, Química y Geológica para descargar flujogramas, ver videos explicativos y seguir anuncios relevantes de tu carrera.",
+    image: "/images/school-electrica.jpg",
+    imageAlt:
+      "Repositorio académico y recursos técnicos para estudiantes de Ingeniería ULA",
+    primaryCta: {
+      label: "Ver avisos y cartelera",
       href: "/#noticias",
     },
     secondaryCta: {
-      label: "Conoce La Hechicera",
-      href: "/#campus",
+      label: "Directorio de Escuelas",
+      href: "/escuelas",
     },
   },
 ];
 
 export const FACULTY_METRICS: FacultyMetric[] = [
   {
-    value: "6",
-    label: "Escuelas de Ingeniería",
-    detail: "Sistemas, Eléctrica, Civil, Mecánica, Química y Geológica",
+    value: "6 Escuelas",
+    label: "Repositorios Dedicados",
+    detail: "Flujogramas, PDFs, comunicados y recursos de cada carrera",
   },
   {
-    value: "1936",
-    label: "Tradición Académica",
-    detail: "Más de ocho décadas formando talento en los Andes",
+    value: "24/7",
+    label: "OREFI Digital (Proyectado)",
+    detail: "Digitalización de solicitudes presenciales sin horarios de taquilla",
   },
   {
-    value: "La Hechicera",
-    label: "Núcleo Universitario",
-    detail: "Campus de ciencia, ingeniería y laboratorios en Mérida",
+    value: "0 Choques",
+    label: "Planificador de Horarios",
+    detail: "Sección por escuela para validar colisiones y prelaciones (Próximamente)",
   },
   {
-    value: "100%",
-    label: "Rigor Científico",
-    detail: "Pregrado, posgrado, investigación y extensión",
-  },
-];
-
-export const ACADEMIC_STAGES: AcademicStage[] = [
-  {
-    step: "01",
-    title: "Ciclo Básico de Ingeniería",
-    description:
-      "Los primeros semestres construyen una base rigurosa y compartida en cálculo, álgebra lineal, física, química, programación y expresión gráfica.",
-    highlights: [
-      "Pensamiento analítico y modelado matemático",
-      "Laboratorios fundamentales de física y química",
-      "Integración multidisciplinaria desde el primer día",
-    ],
-  },
-  {
-    step: "02",
-    title: "Formación Profesional por Escuela",
-    description:
-      "Cada estudiante profundiza en las disciplinas, laboratorios especializados y metodologías de diseño propias de su escuela de ingeniería.",
-    highlights: [
-      "Asignaturas troncales y electivas técnicas",
-      "Prácticas experimentales y simulación avanzada",
-      "Acompañamiento docente en departamentos especializados",
-    ],
-  },
-  {
-    step: "03",
-    title: "Investigación, Pasantías y Proyecto de Grado",
-    description:
-      "Culminación académica conectada con retos reales de la industria, infraestructura regional, desarrollo tecnológico y grupos de investigación ULA.",
-    highlights: [
-      "Pasantías profesionales e inserción temprana",
-      "Proyectos de grado de impacto científico y social",
-      "Continuidad hacia maestrías y doctorados",
-    ],
+    value: "Estudiantil",
+    label: "Medio de Información",
+    detail: "Sitio de apoyo independiente — no sustituye al portal oficial FI-ULA",
   },
 ];
 
-export const RESEARCH_PILLARS = [
+export const PLANNER_PILLARS = [
   {
-    tag: "Investigación",
-    title: "Laboratorios y Centros de Conocimiento",
+    tag: "Oferta Académica",
+    title: "Carga de Ofertas y Secciones por Escuela",
     description:
-      "Espacios dedicados a la experimentación en potencia eléctrica, estructuras, termofluidos, procesos químicos, geociencias, computación y control automático.",
-    metric: "Docencia + Ciencia Aplicada",
+      "Cuando se publique la oferta de materias de cada período, podrás explorar las asignaturas, secciones y bloques horarios específicos de tu escuela.",
+    metric: "Integrado por Escuela",
   },
   {
-    tag: "Vinculación",
-    title: "Conexión con Industria y Territorio",
+    tag: "Sin Choques",
+    title: "Detector Automático de Colisiones",
     description:
-      "Asesoría técnica, ensayos especializados y alianzas orientadas a resolver desafíos energéticos, urbanos, productivos y digitales en Venezuela y el mundo.",
-    metric: "Impacto Regional y Global",
+      "Arma un horario preliminar semanal combinando clases, prácticas y laboratorios con alertas inmediatas si dos materias se solapan en el mismo bloque.",
+    metric: "Horario Preliminar Visual",
   },
   {
-    tag: "Comunidad",
-    title: "Red Global de Egresados IngeULA",
+    tag: "Malla y Reglas",
+    title: "Verificación del Sistema de Prelaciones",
     description:
-      "Nuestros ingenieros lideran proyectos en tecnología, energía, infraestructura e investigación en universidades y empresas de los cinco continentes.",
-    metric: "Orgullo Ulandino",
+      "Comprueba automáticamente qué asignaturas te permite cursar el sistema de prelaciones de tu pensum antes de llegar al momento de la inscripción.",
+    metric: "Validación de Prelaciones",
   },
 ];
 
 export const FACULTY_NEWS: NewsItem[] = [
   {
-    id: "nuevo-portal-ingeula",
-    category: "Institucional",
-    date: "Actualidad Facultad",
-    title: "Lanzamiento de la nueva arquitectura digital del Portal IngeULA",
+    id: "plataforma-estudiantil-ingeula",
+    category: "Plataforma",
+    date: "Enfoque Estudiantil",
+    title: "IngeULA: centro de trámites estudiantiles, repositorio e información de escuelas",
     excerpt:
-      "Un espacio centralizado diseñado para conectar la información general de la Facultad de Ingeniería con las seis escuelas académicas del Núcleo La Hechicera.",
+      "Una iniciativa de apoyo independiente para estudiantes de Ingeniería ULA que centraliza flujogramas, comunicados por escuela, guía OREFI y herramientas académicas.",
     image: "/images/hero-campus.jpg",
     href: "/escuelas",
     featured: true,
   },
   {
-    id: "escuelas-espacios-dedicados",
-    category: "Escuelas",
-    date: "Desarrollo Académico",
-    title: "Cada escuela contará con su propio hub de pensum, laboratorios y recursos",
+    id: "proyecto-orefi-24-7",
+    category: "Trámites OREFI",
+    date: "En Proyección",
+    title: "Hoja de ruta para digitalizar trámites presenciales de la OREFI 24/7",
     excerpt:
-      "Sistemas, Eléctrica, Civil, Mecánica, Química y Geológica disponen desde hoy de rutas dedicadas preparadas para escalar con documentación y proyectos.",
-    image: "/images/school-sistemas.jpg",
-    href: "/escuelas/sistemas",
+      "Conoce los procesos estudiantiles contemplados para gestión digital: constancias, retiros, adiciones, casos especiales, prelaciones y seguimiento en línea.",
+    image: "/images/school-civil.jpg",
+    href: "/tramites-orefi",
   },
   {
-    id: "excelencia-laboratorios",
-    category: "Investigación",
-    date: "La Hechicera",
-    title: "Ingeniería aplicada desde los Andes: formación experimental y rigor científico",
+    id: "planificador-horarios-escuela",
+    category: "Herramientas",
+    date: "Próximamente",
+    title: "Cada escuela ya cuenta con su sección reservada para el Planificador de Horarios",
     excerpt:
-      "Explora las áreas de especialización, departamentos y oportunidades que distinguen a los programas de pregrado de la Facultad de Ingeniería ULA.",
-    image: "/images/school-quimica.jpg",
-    href: "/escuelas/quimica",
+      "Próximamente podrás armar tu horario preliminar con las ofertas vigentes para detectar colisiones y verificar prelaciones antes de inscribirte.",
+    image: "/images/school-sistemas.jpg",
+    href: "/#herramientas",
   },
 ];

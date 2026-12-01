@@ -5,20 +5,21 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "IngeULA | Facultad de Ingeniería — Universidad de Los Andes",
-    template: "%s | IngeULA · Facultad de Ingeniería ULA",
+    default: "IngeULA | Plataforma Estudiantil de Trámites y Repositorio · FI-ULA",
+    template: "%s | IngeULA · Plataforma Estudiantil FI-ULA",
   },
   icons: {
     icon: "/images/logo-fi-ula.png",
     apple: "/images/logo-fi-ula.png",
   },
   description:
-    "Portal institucional de la Facultad de Ingeniería de la Universidad de Los Andes (ULA), Mérida. Escuelas de Ingeniería de Sistemas, Eléctrica, Civil, Mecánica, Química y Geológica.",
+    "Plataforma estudiantil de información, repositorio de escuelas, trámites OREFI 24/7 (en proyección) y herramientas de planificación de horarios para estudiantes de Ingeniería ULA. No es el portal oficial de la Facultad.",
   keywords: [
     "IngeULA",
-    "Facultad de Ingeniería ULA",
-    "Universidad de Los Andes",
-    "Mérida",
+    "Trámites Estudiantiles ULA",
+    "OREFI ULA",
+    "Planificador de Horarios Ingeniería ULA",
+    "Repositorio Escuelas Ingeniería ULA",
     "La Hechicera",
     "Ingeniería de Sistemas",
     "Ingeniería Eléctrica",

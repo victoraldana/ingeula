@@ -1,8 +1,8 @@
 import { HeroSection } from "@/components/HeroSection";
 import { StatsStrip } from "@/components/StatsStrip";
 import { SchoolsShowcase } from "@/components/SchoolsShowcase";
-import { AcademicModelSection } from "@/components/AcademicModelSection";
-import { ResearchPillarsSection } from "@/components/ResearchPillarsSection";
+import { OrefiProceduresSection } from "@/components/OrefiProceduresSection";
+import { SchedulePlannerPreviewSection } from "@/components/SchedulePlannerPreviewSection";
 import { NewsSection } from "@/components/NewsSection";
 import { CampusLifeSection } from "@/components/CampusLifeSection";
 import { getScopeContent } from "@/lib/db";
@@ -17,8 +17,8 @@ export default function HomePage() {
       <HeroSection />
       <StatsStrip />
       <SchoolsShowcase />
-      <AcademicModelSection />
-      <ResearchPillarsSection />
+      <OrefiProceduresSection />
+      <SchedulePlannerPreviewSection />
       <NewsSection dynamicPosts={facultyPosts} />
       <CampusLifeSection />
     </>

@@ -56,7 +56,7 @@ export function SchoolDynamicContent({
         <div>
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#0039A6]">
             <Newspaper className="h-4 w-4" />
-            <span>Publicaciones Oficiales</span>
+            <span>Cartelera y Avisos</span>
           </div>
           <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#001A4D]">
             Información de Relevancia — {schoolShortName}
