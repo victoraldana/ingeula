@@ -14,6 +14,7 @@ import {
   Building2,
   Cog,
   FlaskConical,
+  Mountain,
   MapPin,
 } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
@@ -25,6 +26,7 @@ const SCHOOL_ICONS: Record<SchoolSlug, typeof Cpu> = {
   civil: Building2,
   mecanica: Cog,
   quimica: FlaskConical,
+  geologica: Mountain,
 };
 
 export function Header() {
@@ -204,7 +206,7 @@ export function Header() {
                     Oferta Académica · FI-ULA
                   </span>
                   <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#001A4D]">
-                    Nuestras 5 Escuelas de Ingeniería
+                    Nuestras {ENGINEERING_SCHOOLS.length} Escuelas de Ingeniería
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">
                     Cada escuela cuenta con su propio espacio dentro del portal IngeULA
@@ -340,7 +342,7 @@ export function Header() {
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar escuela, departamento o área (ej. potencia, software, estructuras...)"
+                placeholder="Buscar escuela, departamento o área (ej. potencia, software, geotecnia...)"
                 className="w-full text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
               />
               <button

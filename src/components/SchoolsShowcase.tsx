@@ -9,6 +9,7 @@ import {
   Building2,
   Cog,
   FlaskConical,
+  Mountain,
   Layers,
 } from "lucide-react";
 import { ENGINEERING_SCHOOLS, type SchoolSlug } from "@/data/schools";
@@ -19,6 +20,7 @@ const SCHOOL_ICONS: Record<SchoolSlug, typeof Cpu> = {
   civil: Building2,
   mecanica: Cog,
   quimica: FlaskConical,
+  geologica: Mountain,
 };
 
 export function SchoolsShowcase() {
@@ -43,7 +45,7 @@ export function SchoolsShowcase() {
               Nuestras Escuelas de Ingeniería
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Cinco escuelas con identidad propia, rigor académico y proyección internacional.
+              Seis escuelas con identidad propia, rigor académico y proyección internacional.
               Cada sección está estructurada para crecer con información detallada, pensum,
               laboratorios y proyectos de su comunidad.
             </p>
@@ -69,7 +71,7 @@ export function SchoolsShowcase() {
                 : "border border-slate-200 bg-white text-slate-700 hover:border-[#0039A6] hover:text-[#0039A6]"
             }`}
           >
-            Todas (5)
+            Todas ({ENGINEERING_SCHOOLS.length})
           </button>
           {ENGINEERING_SCHOOLS.map((school) => (
             <button
@@ -161,7 +163,10 @@ export function SchoolsShowcase() {
                       href={`/escuelas/${school.slug}`}
                       className="inline-flex items-center gap-2 text-sm font-bold text-[#0039A6] transition-colors hover:text-[#001A4D]"
                     >
-                      Ir a la sección de {school.shortName}
+                      Ir a la sección de{" "}
+                      {school.slug === "geologica"
+                        ? "Ingeniería Geológica"
+                        : school.shortName}
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
@@ -170,30 +175,30 @@ export function SchoolsShowcase() {
             );
           })}
 
-          {/* Institutional Overview Callout Card (balances 5-card 3-column grid gracefully) */}
+          {/* Institutional Overview Callout Banner (full width under balanced 6-card grid) */}
           {selectedSlug === "all" && (
-            <div className="flex flex-col justify-between rounded-md bg-gradient-to-br from-[#001A4D] via-[#002B7F] to-[#0039A6] p-7 text-white shadow-lg">
-              <div>
+            <div className="flex flex-col justify-between gap-6 rounded-md bg-gradient-to-br from-[#001A4D] via-[#002B7F] to-[#0039A6] p-7 text-white shadow-lg md:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:p-8">
+              <div className="max-w-3xl">
                 <span className="inline-block rounded-sm bg-white/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-blue-100">
                   Ecosistema en Crecimiento
                 </span>
-                <h3 className="mt-4 text-2xl font-extrabold leading-snug tracking-tight">
+                <h3 className="mt-3 text-2xl font-extrabold leading-snug tracking-tight">
                   Una plataforma pensada para crecer con cada escuela.
                 </h3>
-                <p className="mt-4 text-sm leading-relaxed text-blue-100/90">
+                <p className="mt-2.5 text-sm leading-relaxed text-blue-100/90">
                   IngeULA nace como un portal modular: cada escuela incorporará progresivamente
                   su malla curricular, laboratorios, docentes, noticias, eventos y recursos
                   académicos descargables.
                 </p>
               </div>
 
-              <div className="mt-8 border-t border-white/15 pt-5">
+              <div className="shrink-0">
                 <Link
                   href="/escuelas"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-blue-200"
+                  className="inline-flex items-center gap-2 rounded-sm bg-white px-5 py-3 text-sm font-bold text-[#001A4D] transition-colors hover:bg-blue-50"
                 >
                   Explorar el mapa de escuelas
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 text-[#0039A6]" />
                 </Link>
               </div>
             </div>

@@ -18,13 +18,14 @@ Archivo de handoff / memoria de contexto para futuras modificaciones con agentes
   * Inicializar repositorio Git en D:\ingeula (rama principal: main).
   * Crear la landing page institucional con informacion general de la Facultad
     de Ingenieria ULA.
-  * Dejar lista la arquitectura y rutas base para las 5 escuelas principales de
+  * Dejar lista la arquitectura y rutas base para las 6 escuelas principales de
     ingenieria solicitadas:
       1. Ingenieria de Sistemas   (/escuelas/sistemas)
       2. Ingenieria Electrica     (/escuelas/electrica)
       3. Ingenieria Civil         (/escuelas/civil)
       4. Ingenieria Mecanica      (/escuelas/mecanica)
       5. Ingenieria Quimica       (/escuelas/quimica)
+      6. Ingenieria Geologica     (/escuelas/geologica)
 - Evolucion futura esperada:
   Cada seccion de escuela ira incorporando contenido propio en el futuro:
   pensum / malla curricular interactiva, prelaciones, laboratorios, docentes,
@@ -92,7 +93,8 @@ D:\ingeula\
 │       ├── school-electrica.jpg
 │       ├── school-civil.jpg
 │       ├── school-mecanica.jpg
-│       └── school-quimica.jpg
+│       ├── school-quimica.jpg
+│       └── school-geologica.jpg
 └── src/
     ├── data/
     │   ├── schools.ts                   <- Fuente unica de verdad de las 5 escuelas
@@ -127,6 +129,7 @@ D:\ingeula\
 - /escuelas/civil        (SSG)     Escuela de Ingenieria Civil (EIC)
 - /escuelas/mecanica     (SSG)     Escuela de Ingenieria Mecanica (EIM)
 - /escuelas/quimica      (SSG)     Escuela de Ingenieria Quimica (EIQ)
+- /escuelas/geologica    (SSG)     Escuela de Ingenieria Geologica (EIG)
 
 
 6. GUIA PARA FUTUROS AGENTES AL EXTENDER EL PORTAL
@@ -199,4 +202,9 @@ D:\ingeula\
   * Actualizacion del logo oficial de la Facultad de Ingenieria ULA ("fi") en
     `public/images/logo-fi-ula.png`, `BrandLogo.tsx`, `layout.tsx` (favicon) y
     el login del panel administrador.
+- 2026-12-01:
+  * Incorporacion completa de la sexta escuela: Escuela de Ingenieria Geologica
+    (EIG, `/escuelas/geologica`) en `src/data/schools.ts`, `src/lib/types.ts`,
+    `src/lib/db.ts`, `src/data/faculty.ts`, navegacion, hero, directorio, panel
+    administrador (RBAC y uploads) y fotografia editorial `public/images/school-geologica.jpg`.
 ================================================================================

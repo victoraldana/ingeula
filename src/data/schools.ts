@@ -3,7 +3,8 @@ export type SchoolSlug =
   | "electrica"
   | "civil"
   | "mecanica"
-  | "quimica";
+  | "quimica"
+  | "geologica";
 
 export interface SchoolDepartment {
   name: string;
@@ -332,6 +333,66 @@ export const ENGINEERING_SCHOOLS: EngineeringSchool[] = [
       {
         title: "Eventos, Jornadas y Publicaciones",
         description: "Seminarios técnicos, congresos y producción científica de la escuela.",
+        status: "Próximamente",
+      },
+    ],
+  },
+  {
+    slug: "geologica",
+    code: "EIG",
+    shortName: "Geológica",
+    name: "Escuela de Ingeniería Geológica",
+    degreeTitle: "Ingeniero Geólogo",
+    duration: "10 semestres",
+    tagline:
+      "Geociencias aplicadas, geomecánica, exploración de recursos, hidrogeología y riesgos geológicos.",
+    summary:
+      "Forma ingenieros capacitados para estudiar el subsuelo, caracterizar macizos rocosos, explorar recursos minerales, energéticos e hídricos y evaluar amenazas geológicas en entornos andinos y obras de infraestructura.",
+    mission:
+      "Impulsar la excelencia científica y técnica en las geociencias aplicadas a la ingeniería, formando profesionales comprometidos con el aprovechamiento sostenible de los recursos naturales, la seguridad geotécnica y la gestión del riesgo geológico.",
+    image: "/images/school-geologica.jpg",
+    accentColor: "#0B5394",
+    accentLight: "#EBF4FF",
+    focusAreas: [
+      "Geología Aplicada y Geotecnia",
+      "Geomecánica y Mecánica de Rocas",
+      "Exploración de Recursos Minerales e Hidrocarburos",
+      "Hidrogeología, Sismotectónica y Riesgos Geológicos",
+    ],
+    departments: [
+      {
+        name: "Departamento de Geología General",
+        focus: "Geología física, mineralogía, petrología, estratigrafía, sedimentología y cartografía geológica.",
+      },
+      {
+        name: "Departamento de Geomecánica",
+        focus: "Mecánica de rocas y suelos, estabilidad de taludes, obras subterráneas y caracterización de macizos rocosos.",
+      },
+      {
+        name: "Departamento de Geología Aplicada",
+        focus: "Hidrogeología, exploración de recursos minerales y energéticos, geofísica y evaluación de amenazas geológicas.",
+      },
+    ],
+    careerPaths: [
+      "Estudios geotécnicos para obras civiles, túneles, presas y vialidad",
+      "Exploración y evaluación de recursos minerales, petróleo y gas",
+      "Hidrogeología, gestión de acuíferos y estudios de impacto ambiental",
+      "Evaluación de amenazas sísmicas, deslizamientos y ordenamiento territorial",
+    ],
+    futureModules: [
+      {
+        title: "Pensum y Prácticas de Campo",
+        description: "Malla curricular interactiva, prelaciones y cronograma de salidas geológicas en los Andes.",
+        status: "En preparación",
+      },
+      {
+        title: "Laboratorios de Petrografía y Geomecánica",
+        description: "Colecciones litológicas, ensayos de rocas y grupos de investigación como TERRA y GIGA.",
+        status: "Próximamente",
+      },
+      {
+        title: "Cartografía, Tesis y Publicaciones",
+        description: "Repositorio de mapas geológicos, proyectos de grado y boletines de la escuela.",
         status: "Próximamente",
       },
     ],

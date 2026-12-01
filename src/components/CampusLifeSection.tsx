@@ -32,7 +32,7 @@ export function CampusLifeSection() {
                   href="/escuelas"
                   className="inline-flex items-center gap-2 rounded-sm bg-white px-6 py-3 text-sm font-bold text-[#001A4D] transition-colors hover:bg-blue-50"
                 >
-                  Explorar nuestras 5 escuelas
+                  Explorar nuestras 6 escuelas
                   <ArrowRight className="h-4 w-4 text-[#0039A6]" />
                 </Link>
               </div>

@@ -96,6 +96,7 @@ export const SCOPE_LABELS: Record<ContentScope, string> = {
   civil: "Ingeniería Civil",
   mecanica: "Ingeniería Mecánica",
   quimica: "Ingeniería Química",
+  geologica: "Ingeniería Geológica",
 };
 
 export const ALL_SCOPES: ContentScope[] = [
@@ -105,6 +106,7 @@ export const ALL_SCOPES: ContentScope[] = [
   "civil",
   "mecanica",
   "quimica",
+  "geologica",
 ];
 
 export const ROLE_LABELS: Record<UserRole, string> = {

@@ -47,7 +47,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     badge: "Universidad de Los Andes · Facultad de Ingeniería",
     title: "Ingeniería con rigor científico que transforma el futuro desde los Andes.",
     description:
-      "Bienvenido a IngeULA, el portal de la Facultad de Ingeniería de la ULA. Explora información general de la facultad y descubre nuestras cinco escuelas: Sistemas, Eléctrica, Civil, Mecánica y Química.",
+      "Bienvenido a IngeULA, el portal de la Facultad de Ingeniería de la ULA. Explora información general de la facultad y descubre nuestras seis escuelas: Sistemas, Eléctrica, Civil, Mecánica, Química y Geológica.",
     image: "/images/hero-campus.jpg",
     imageAlt:
       "Campus de la Facultad de Ingeniería ULA rodeado de los Andes en Mérida",
@@ -61,10 +61,10 @@ export const HERO_SLIDES: HeroSlide[] = [
     },
   },
   {
-    id: "cinco-escuelas",
+    id: "seis-escuelas",
     shortLabel: "Escuelas",
-    badge: "Oferta Académica · 5 Escuelas de Pregrado",
-    title: "Cinco escuelas con identidad propia, pensum riguroso y proyección global.",
+    badge: "Oferta Académica · 6 Escuelas de Pregrado",
+    title: "Seis escuelas con identidad propia, pensum riguroso y proyección global.",
     description:
       "Cada escuela de ingeniería cuenta con su propio espacio dedicado en IngeULA para centralizar áreas de especialización, departamentos, laboratorios y futuros recursos estudiantiles.",
     image: "/images/school-sistemas.jpg",
@@ -85,7 +85,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     badge: "Laboratorios y Ciencia Aplicada · FI-ULA",
     title: "Formación experimental, innovación tecnológica y vinculación con la industria.",
     description:
-      "Desde sistemas eléctricos de potencia y estructuras sismorresistentes hasta procesos químicos y manufactura avanzada, nuestra formación combina teoría y laboratorio.",
+      "Desde sistemas eléctricos de potencia y estructuras sismorresistentes hasta procesos químicos, geomecánica y manufactura avanzada, nuestra formación combina teoría y laboratorio.",
     image: "/images/school-electrica.jpg",
     imageAlt:
       "Laboratorio de Ingeniería Eléctrica y automatización en la Facultad de Ingeniería ULA",
@@ -121,9 +121,9 @@ export const HERO_SLIDES: HeroSlide[] = [
 
 export const FACULTY_METRICS: FacultyMetric[] = [
   {
-    value: "5",
+    value: "6",
     label: "Escuelas de Ingeniería",
-    detail: "Sistemas, Eléctrica, Civil, Mecánica y Química",
+    detail: "Sistemas, Eléctrica, Civil, Mecánica, Química y Geológica",
   },
   {
     value: "1936",
@@ -183,7 +183,7 @@ export const RESEARCH_PILLARS = [
     tag: "Investigación",
     title: "Laboratorios y Centros de Conocimiento",
     description:
-      "Espacios dedicados a la experimentación en potencia eléctrica, estructuras, termofluidos, procesos químicos, computación y control automático.",
+      "Espacios dedicados a la experimentación en potencia eléctrica, estructuras, termofluidos, procesos químicos, geociencias, computación y control automático.",
     metric: "Docencia + Ciencia Aplicada",
   },
   {
@@ -209,7 +209,7 @@ export const FACULTY_NEWS: NewsItem[] = [
     date: "Actualidad Facultad",
     title: "Lanzamiento de la nueva arquitectura digital del Portal IngeULA",
     excerpt:
-      "Un espacio centralizado diseñado para conectar la información general de la Facultad de Ingeniería con las cinco escuelas académicas del Núcleo La Hechicera.",
+      "Un espacio centralizado diseñado para conectar la información general de la Facultad de Ingeniería con las seis escuelas académicas del Núcleo La Hechicera.",
     image: "/images/hero-campus.jpg",
     href: "/escuelas",
     featured: true,
@@ -220,7 +220,7 @@ export const FACULTY_NEWS: NewsItem[] = [
     date: "Desarrollo Académico",
     title: "Cada escuela contará con su propio hub de pensum, laboratorios y recursos",
     excerpt:
-      "Sistemas, Eléctrica, Civil, Mecánica y Química disponen desde hoy de rutas dedicadas preparadas para escalar con documentación y proyectos.",
+      "Sistemas, Eléctrica, Civil, Mecánica, Química y Geológica disponen desde hoy de rutas dedicadas preparadas para escalar con documentación y proyectos.",
     image: "/images/school-sistemas.jpg",
     href: "/escuelas/sistemas",
   },

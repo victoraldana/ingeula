@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     apple: "/images/logo-fi-ula.png",
   },
   description:
-    "Portal institucional de la Facultad de Ingeniería de la Universidad de Los Andes (ULA), Mérida. Escuelas de Ingeniería de Sistemas, Eléctrica, Civil, Mecánica y Química.",
+    "Portal institucional de la Facultad de Ingeniería de la Universidad de Los Andes (ULA), Mérida. Escuelas de Ingeniería de Sistemas, Eléctrica, Civil, Mecánica, Química y Geológica.",
   keywords: [
     "IngeULA",
     "Facultad de Ingeniería ULA",
@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "Ingeniería Civil",
     "Ingeniería Mecánica",
     "Ingeniería Química",
+    "Ingeniería Geológica",
   ],
 };
 

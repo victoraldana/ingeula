@@ -58,6 +58,7 @@ function createSeedDatabase(): PortalDatabase {
           "civil",
           "mecanica",
           "quimica",
+          "geologica",
         ],
         active: true,
         createdAt: now,

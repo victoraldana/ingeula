@@ -6,7 +6,7 @@ import { ENGINEERING_SCHOOLS } from "@/data/schools";
 export const metadata: Metadata = {
   title: "Escuelas de Ingeniería",
   description:
-    "Directorio oficial de las cinco escuelas de la Facultad de Ingeniería ULA: Sistemas, Eléctrica, Civil, Mecánica y Química.",
+    "Directorio oficial de las seis escuelas de la Facultad de Ingeniería ULA: Sistemas, Eléctrica, Civil, Mecánica, Química y Geológica.",
 };
 
 export default function EscuelasIndexPage() {
@@ -23,7 +23,7 @@ export default function EscuelasIndexPage() {
             Escuelas de Ingeniería ULA
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-blue-100/85">
-            Explora nuestras cinco escuelas académicas. Cada sección está diseñada como un
+            Explora nuestras seis escuelas académicas. Cada sección está diseñada como un
             espacio independiente preparado para albergar pensum, departamentos, laboratorios,
             noticias y recursos especializados.
           </p>
@@ -94,7 +94,10 @@ export default function EscuelasIndexPage() {
                     href={`/escuelas/${school.slug}`}
                     className="inline-flex items-center gap-2 rounded-sm bg-[#0039A6] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#002B7F]"
                   >
-                    Entrar a la Escuela de {school.shortName}
+                    Entrar a la Escuela de{" "}
+                    {school.slug === "geologica"
+                      ? "Ingeniería Geológica"
+                      : school.shortName}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>

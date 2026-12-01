@@ -194,12 +194,12 @@ export function HeroSection() {
           })}
         </div>
 
-        {/* Bottom Quick-Access Strip for the 5 Schools */}
+        {/* Bottom Quick-Access Strip for the 6 Schools */}
         <div className="mt-10 border-t border-white/15 pt-7">
           <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-blue-200/85">
             Acceso directo por Escuela de Ingeniería
           </p>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
             {ENGINEERING_SCHOOLS.map((school) => (
               <Link
                 key={school.slug}
