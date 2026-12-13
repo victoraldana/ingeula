@@ -146,6 +146,12 @@ sqlite.exec(`
     location TEXT NOT NULL DEFAULT ''
   );
 
+  CREATE TABLE IF NOT EXISTS portal_settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+
   CREATE INDEX IF NOT EXISTS idx_posts_scope ON posts(scope, pinned DESC, created_at DESC);
   CREATE INDEX IF NOT EXISTS idx_resources_scope ON resources(scope, created_at DESC);
   CREATE INDEX IF NOT EXISTS idx_videos_scope ON videos(scope, created_at DESC);

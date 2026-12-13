@@ -26,3 +26,31 @@ body {
   background-color: #0039a6;
   color: #ffffff;
 }
+
+/* Línea diagonal roja clásica para materias aprobadas en el flujograma EIE */
+.censo-slash::after {
+  content: "";
+  position: absolute;
+  top: -6%;
+  left: 48%;
+  width: 3.5px;
+  height: 112%;
+  background: linear-gradient(180deg, rgba(225, 29, 72, 0.85) 0%, rgba(239, 68, 68, 0.9) 100%);
+  transform: rotate(-38deg);
+  border-radius: 99px;
+  pointer-events: none;
+  z-index: 15;
+  box-shadow: 0 0 3px rgba(225, 29, 72, 0.35);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}

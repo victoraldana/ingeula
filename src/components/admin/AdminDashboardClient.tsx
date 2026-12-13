@@ -61,6 +61,7 @@ interface AdminDashboardClientProps {
   initialUsers: SafePortalUser[];
   canViewElectricaCenso: boolean;
   initialElectricaCenso: ElectricaCensoRecord[];
+  initialElectricaAllowEdit: boolean;
 }
 
 function getScopePublicHref(scope: ContentScope): string {
@@ -85,6 +86,7 @@ export function AdminDashboardClient({
   initialUsers,
   canViewElectricaCenso,
   initialElectricaCenso,
+  initialElectricaAllowEdit,
 }: AdminDashboardClientProps) {
   const router = useRouter();
   const isSuperAdmin = currentUser.role === "super_admin";
@@ -1528,6 +1530,7 @@ export function AdminDashboardClient({
         {activeTab === "censo_electrica" && canViewElectricaCenso && (
           <ElectricaCensoAdminPanel
             initialRecords={initialElectricaCenso}
+            initialAllowEdit={initialElectricaAllowEdit}
             onCountChange={setCensoCount}
           />
         )}

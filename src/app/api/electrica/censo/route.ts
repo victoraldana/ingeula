@@ -3,8 +3,18 @@ import {
   ELECTRICA_ITEM_MAP,
   VALID_SEMESTERS,
 } from "@/data/electrica-pensum";
-import { upsertElectricaCensoRecord } from "@/lib/db";
+import {
+  getElectricaCensoAllowEdit,
+  getElectricaCensoRecord,
+  upsertElectricaCensoRecord,
+} from "@/lib/db";
 import type { ElectricaCensoRecord } from "@/lib/types";
+
+export async function GET() {
+  return NextResponse.json({
+    allowEdit: getElectricaCensoAllowEdit(),
+  });
+}
 
 function normalizeCedula(raw: string): string {
   let clean = raw.toUpperCase().replace(/[^VE0-9]/g, "");
@@ -97,6 +107,19 @@ export async function POST(request: Request) {
       );
     }
 
+    const existing = getElectricaCensoRecord(cedula);
+    const allowEdit = getElectricaCensoAllowEdit();
+    if (existing && !allowEdit) {
+      return NextResponse.json(
+        {
+          error:
+            "Ya existe una planificación registrada para esta cédula y la Coordinación de Ingeniería Eléctrica tiene deshabilitada la edición en este momento.",
+          code: "EDIT_DISABLED",
+        },
+        { status: 403 }
+      );
+    }
+
     const approvedIds = filterValidIds(body.approvedIds);
     const approvedSet = new Set(approvedIds);
 
@@ -158,11 +181,12 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: true,
+        updated: Boolean(existing),
         cedula: saved.estudiante.cedula,
         updatedAt: saved.updatedAt,
         avance: saved.avance,
       },
-      { status: 201 }
+      { status: existing ? 200 : 201 }
     );
   } catch {
     return NextResponse.json(

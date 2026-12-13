@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { canManageScope, getCurrentUser } from "@/lib/auth";
-import { listElectricaCensoRecords } from "@/lib/db";
+import {
+  getElectricaCensoAllowEdit,
+  listElectricaCensoRecords,
+} from "@/lib/db";
 
 export async function GET() {
   const user = await getCurrentUser();
@@ -16,5 +19,6 @@ export async function GET() {
   }
 
   const records = listElectricaCensoRecords();
-  return NextResponse.json({ records });
+  const allowEdit = getElectricaCensoAllowEdit();
+  return NextResponse.json({ records, allowEdit });
 }

@@ -7,6 +7,7 @@ import {
   getCurrentUser,
 } from "@/lib/auth";
 import {
+  getElectricaCensoAllowEdit,
   listElectricaCensoRecords,
   readDatabase,
   toSafeUser,
@@ -57,6 +58,9 @@ export default async function AdminPage() {
   const electricaCensoRecords = canViewElectricaCenso
     ? listElectricaCensoRecords()
     : [];
+  const electricaCensoAllowEdit = canViewElectricaCenso
+    ? getElectricaCensoAllowEdit()
+    : false;
 
   return (
     <AdminDashboardClient
@@ -68,6 +72,7 @@ export default async function AdminPage() {
       initialUsers={users}
       canViewElectricaCenso={canViewElectricaCenso}
       initialElectricaCenso={electricaCensoRecords}
+      initialElectricaAllowEdit={electricaCensoAllowEdit}
     />
   );
 }

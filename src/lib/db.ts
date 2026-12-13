@@ -245,6 +245,12 @@ function initSchema(sqlite: Database.Database): void {
       updated_at TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS portal_settings (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
     CREATE INDEX IF NOT EXISTS idx_posts_scope ON posts(scope, pinned DESC, created_at DESC);
     CREATE INDEX IF NOT EXISTS idx_resources_scope ON resources(scope, created_at DESC);
     CREATE INDEX IF NOT EXISTS idx_videos_scope ON videos(scope, created_at DESC);
@@ -763,4 +769,32 @@ export function deleteElectricaCensoRecord(cedula: string): boolean {
     .prepare("DELETE FROM electrica_censo WHERE UPPER(cedula) = UPPER(?)")
     .run(cedula.trim());
   return result.changes > 0;
+}
+
+const ELECTRICA_ALLOW_EDIT_KEY = "electrica_censo_allow_edit";
+
+export function getElectricaCensoAllowEdit(): boolean {
+  const sqlite = getSqlite();
+  const row = sqlite
+    .prepare("SELECT value FROM portal_settings WHERE key = ? LIMIT 1")
+    .get(ELECTRICA_ALLOW_EDIT_KEY) as { value: string } | undefined;
+  if (!row) return true;
+  return row.value !== "false";
+}
+
+export function setElectricaCensoAllowEdit(allowEdit: boolean): boolean {
+  const sqlite = getSqlite();
+  const now = new Date().toISOString();
+  sqlite
+    .prepare(
+      `
+      INSERT INTO portal_settings (key, value, updated_at)
+      VALUES (?, ?, ?)
+      ON CONFLICT(key) DO UPDATE SET
+        value = excluded.value,
+        updated_at = excluded.updated_at
+    `
+    )
+    .run(ELECTRICA_ALLOW_EDIT_KEY, allowEdit ? "true" : "false", now);
+  return allowEdit;
 }

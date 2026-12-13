@@ -16,6 +16,8 @@ import {
   Database,
   FileSpreadsheet,
   TrendingUp,
+  Lock,
+  LockOpen,
 } from "lucide-react";
 import {
   ELECTRICA_COURSES,
@@ -30,6 +32,7 @@ import type { ElectricaCensoRecord } from "@/lib/types";
 
 interface ElectricaCensoAdminPanelProps {
   initialRecords: ElectricaCensoRecord[];
+  initialAllowEdit: boolean;
   onCountChange?: (count: number) => void;
 }
 
@@ -72,9 +75,12 @@ function escapeCsvCell(value: string | number): string {
 
 export function ElectricaCensoAdminPanel({
   initialRecords,
+  initialAllowEdit,
   onCountChange,
 }: ElectricaCensoAdminPanelProps) {
   const [records, setRecords] = useState<ElectricaCensoRecord[]>(initialRecords);
+  const [allowEdit, setAllowEdit] = useState<boolean>(initialAllowEdit);
+  const [togglingEdit, setTogglingEdit] = useState(false);
   const [subTab, setSubTab] = useState<CensoSubTab>("demand");
   const [refreshing, setRefreshing] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -102,6 +108,7 @@ export function ElectricaCensoAdminPanel({
       const res = await fetch("/api/admin/electrica/censo", { cache: "no-store" });
       const data = (await res.json()) as {
         records?: ElectricaCensoRecord[];
+        allowEdit?: boolean;
         error?: string;
       };
       if (!res.ok || !Array.isArray(data.records)) {
@@ -109,6 +116,9 @@ export function ElectricaCensoAdminPanel({
         return;
       }
       setRecords(data.records);
+      if (typeof data.allowEdit === "boolean") {
+        setAllowEdit(data.allowEdit);
+      }
       onCountChange?.(data.records.length);
       setStatusMessage(
         `Datos actualizados desde SQLite (${data.records.length} expedientes registrados).`
@@ -117,6 +127,37 @@ export function ElectricaCensoAdminPanel({
       setErrorMessage("Error de conexión al consultar la base de datos.");
     } finally {
       setRefreshing(false);
+    }
+  }
+
+  async function handleToggleAllowEdit() {
+    setTogglingEdit(true);
+    setErrorMessage(null);
+    setStatusMessage(null);
+    const nextValue = !allowEdit;
+    try {
+      const res = await fetch("/api/admin/electrica/censo/settings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ allowEdit: nextValue }),
+      });
+      const data = (await res.json()) as { allowEdit?: boolean; error?: string };
+      if (!res.ok || typeof data.allowEdit !== "boolean") {
+        setErrorMessage(
+          data.error || "No se pudo cambiar el permiso de edición."
+        );
+        return;
+      }
+      setAllowEdit(data.allowEdit);
+      setStatusMessage(
+        data.allowEdit
+          ? "Edición habilitada: los estudiantes pueden consultar con su cédula y modificar su planificación registrada."
+          : "Edición bloqueada: los estudiantes que ya enviaron su planificación solo podrán consultarla en modo lectura."
+      );
+    } catch {
+      setErrorMessage("Error de conexión al guardar la configuración.");
+    } finally {
+      setTogglingEdit(false);
     }
   }
 
@@ -486,6 +527,31 @@ export function ElectricaCensoAdminPanel({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleToggleAllowEdit}
+            disabled={togglingEdit}
+            className={`inline-flex items-center gap-1.5 rounded-sm border px-3.5 py-2 text-xs font-bold transition-colors disabled:opacity-60 ${
+              allowEdit
+                ? "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                : "border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
+            }`}
+            title="Habilitar o bloquear que los estudiantes modifiquen una planificación ya enviada ingresando su cédula"
+          >
+            {allowEdit ? (
+              <LockOpen className="h-3.5 w-3.5 text-emerald-600" />
+            ) : (
+              <Lock className="h-3.5 w-3.5 text-amber-600" />
+            )}
+            <span>
+              {togglingEdit
+                ? "Guardando..."
+                : allowEdit
+                  ? "Edición Estudiantil: Habilitada"
+                  : "Edición Estudiantil: Bloqueada"}
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={handleRefresh}
