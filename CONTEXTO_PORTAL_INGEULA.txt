@@ -221,4 +221,22 @@ D:\ingeula\
     en fase "Proximamente / Seccion reservada" (sin logica interactiva aun) en
     la landing (`SchedulePlannerPreviewSection.tsx`) y dentro de CADA escuela
     (`/escuelas/[slug]#planificador-horarios` via `SchoolSchedulePlannerSection.tsx`).
+- 2026-12-12 (Base de Datos SQLite en Produccion + Censo de Materias Ing. Electrica):
+  * Migracion de la persistencia del portal (`src/lib/db.ts`) de `portal-db.json`
+    a SQLite real (`better-sqlite3`, modo WAL) en `data/ingeula.db` (o
+    `$INGEULA_DATA_DIR/ingeula.db`), con auto-creacion de tablas (`users`,
+    `posts`, `resources`, `videos`, `electrica_censo`), auto-sembrado de los
+    usuarios por defecto hasheados con `scrypt` (sin mostrarlos en el login),
+    migracion automatica si existia `portal-db.json` y script `npm run db:init`.
+  * Incorporacion del servicio de Coordinacion y Censo de Intencion de Materias
+    de la Escuela de Ingenieria Electrica (EIE):
+    - Ruta publica `/escuelas/electrica/censo` (`public/servicios/electrica/censo.html`)
+      conectada a `POST /api/electrica/censo` para guardar/actualizar en SQLite.
+    - Integracion destacada en `/escuelas/electrica` (`ElectricaCensoBanner.tsx`,
+      hero, barra rapida y mega-menu de `Header.tsx`).
+    - Nueva pestana "Censo Electrica" dentro del Panel Administrador (`/admin`,
+      `ElectricaCensoAdminPanel.tsx`) protegida por RBAC (`electrica` / `super_admin`)
+      con endpoints `GET /api/admin/electrica/censo` y
+      `DELETE /api/admin/electrica/censo/[cedula]`, ranking de demanda por materia
+      y electiva, expedientes de alumnos, analiticas y exportacion CSV/Excel.
 ================================================================================

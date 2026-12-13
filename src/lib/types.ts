@@ -89,6 +89,35 @@ export interface PortalDatabase {
   videos: PortalVideo[];
 }
 
+export interface ElectricaCensoStudent {
+  nombre: string;
+  cedula: string;
+  semestre: string;
+  correo: string;
+  telefono: string;
+}
+
+export interface ElectricaCensoProgress {
+  ucAprobadas: number;
+  ucCursando: number;
+  ucSolicitadas: number;
+  materiasRegularesAprobadas: number;
+  porcentajeConsolidado: number;
+}
+
+export interface ElectricaCensoRecord {
+  timestamp: string;
+  updatedAt: string;
+  estudiante: ElectricaCensoStudent;
+  avance: ElectricaCensoProgress;
+  approvedIds: string[];
+  currentIds: string[];
+  nextIds: string[];
+  materiasVistas: string[];
+  materiasCursando: string[];
+  materiasSolicitadasProximoSemestre: string[];
+}
+
 export const SCOPE_LABELS: Record<ContentScope, string> = {
   facultad: "Facultad General",
   sistemas: "Ingeniería de Sistemas",

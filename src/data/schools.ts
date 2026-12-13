@@ -14,7 +14,7 @@ export interface SchoolDepartment {
 export interface SchoolFutureModule {
   title: string;
   description: string;
-  status: "En preparación" | "Próximamente";
+  status: "Activo" | "En preparación" | "Próximamente";
 }
 
 export interface EngineeringSchool {
@@ -141,14 +141,14 @@ export const ENGINEERING_SCHOOLS: EngineeringSchool[] = [
     ],
     futureModules: [
       {
+        title: "Censo de Intención de Materias",
+        description: "Flujograma interactivo con validación de prelaciones y registro de proyección de materias para el próximo semestre.",
+        status: "Activo",
+      },
+      {
         title: "Planificador de Horarios y Prelaciones",
         description: "Armado de horario preliminar con la oferta de EIE, control de choques y validación de prelaciones.",
         status: "Próximamente",
-      },
-      {
-        title: "Flujogramas, Guías y Prácticas",
-        description: "Repositorio descargable de pensum, guías de laboratorio y material técnico de apoyo.",
-        status: "En preparación",
       },
       {
         title: "Solicitudes OREFI de Eléctrica",

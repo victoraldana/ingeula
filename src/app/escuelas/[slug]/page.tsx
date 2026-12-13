@@ -13,11 +13,13 @@ import {
   FolderKanban,
   CalendarClock,
   FileCheck2,
+  ClipboardList,
 } from "lucide-react";
 import { ENGINEERING_SCHOOLS, getSchoolBySlug } from "@/data/schools";
 import { getScopeContent } from "@/lib/db";
 import { SchoolDynamicContent } from "@/components/SchoolDynamicContent";
 import { SchoolSchedulePlannerSection } from "@/components/SchoolSchedulePlannerSection";
+import { ElectricaCensoBanner } from "@/components/ElectricaCensoBanner";
 
 export const dynamic = "force-dynamic";
 
@@ -100,6 +102,15 @@ export default async function SchoolDetailPage({ params }: SchoolPageProps) {
                   Duración: <strong className="font-semibold">{school.duration}</strong>
                 </span>
               </div>
+              {school.slug === "electrica" && (
+                <Link
+                  href="/escuelas/electrica/censo"
+                  className="inline-flex items-center gap-2 rounded-sm bg-emerald-600 px-4 py-2 font-bold text-white shadow-sm transition-colors hover:bg-emerald-500"
+                >
+                  <ClipboardList className="h-4 w-4" />
+                  Censo de Materias (Activo)
+                </Link>
+              )}
               <a
                 href="#planificador-horarios"
                 className="inline-flex items-center gap-2 rounded-sm bg-[#0039A6] px-4 py-2 font-bold text-white transition-colors hover:bg-[#0047CC]"
@@ -124,6 +135,15 @@ export default async function SchoolDetailPage({ params }: SchoolPageProps) {
           >
             Avisos y Recursos
           </a>
+          {school.slug === "electrica" && (
+            <Link
+              href="/escuelas/electrica/censo"
+              className="inline-flex items-center gap-1.5 rounded-sm bg-emerald-50 px-3 py-1.5 text-emerald-700 ring-1 ring-emerald-200 transition-colors hover:bg-emerald-600 hover:text-white"
+            >
+              <ClipboardList className="h-3.5 w-3.5" />
+              Censo de Materias (Activo)
+            </Link>
+          )}
           <a
             href="#planificador-horarios"
             className="inline-flex items-center gap-1.5 rounded-sm bg-[#EBF2FF] px-3 py-1.5 text-[#0039A6] ring-1 ring-[#0039A6]/20 transition-colors hover:bg-[#0039A6] hover:text-white"
@@ -150,8 +170,10 @@ export default async function SchoolDetailPage({ params }: SchoolPageProps) {
       {/* Main Content Grid */}
       <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          {/* Left Column: Dynamic Repository + Schedule Planner Section + Reference Info */}
+          {/* Left Column: Active School Services + Dynamic Repository + Schedule Planner Section + Reference Info */}
           <div className="space-y-12 lg:col-span-8">
+            {school.slug === "electrica" && <ElectricaCensoBanner />}
+
             <div id="repositorio-dinamico" className="scroll-mt-28">
               <SchoolDynamicContent
                 schoolShortName={school.shortName}

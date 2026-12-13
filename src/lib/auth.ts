@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
-import { readDatabase, toSafeUser } from "./db";
+import { getUserById, toSafeUser } from "./db";
 import {
   ALL_SCOPES,
   type ContentScope,
@@ -74,9 +74,8 @@ export async function getCurrentUser(): Promise<SafePortalUser | null> {
   const payload = verifySessionToken(token);
   if (!payload) return null;
 
-  const db = readDatabase();
-  const user = db.users.find((u) => u.id === payload.userId && u.active);
-  if (!user) return null;
+  const user = getUserById(payload.userId);
+  if (!user || !user.active) return null;
 
   return toSafeUser(user);
 }
@@ -103,10 +102,15 @@ export function canManageScope(
 }
 
 export function getSessionCookieOptions() {
+  const secureCookie =
+    process.env.INGEULA_COOKIE_SECURE !== undefined
+      ? process.env.INGEULA_COOKIE_SECURE === "true"
+      : process.env.NODE_ENV === "production";
+
   return {
     httpOnly: true,
     sameSite: "lax" as const,
-    secure: process.env.NODE_ENV === "production",
+    secure: secureCookie,
     path: "/",
     maxAge: SESSION_MAX_AGE_SECONDS,
   };

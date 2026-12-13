@@ -22,12 +22,14 @@ import {
   UserX,
   FileSpreadsheet,
   Image as ImageIcon,
+  ClipboardList,
 } from "lucide-react";
 import {
   ALL_SCOPES,
   ROLE_LABELS,
   SCOPE_LABELS,
   type ContentScope,
+  type ElectricaCensoRecord,
   type PortalPost,
   type PortalResource,
   type PortalVideo,
@@ -38,8 +40,9 @@ import {
   type VideoCategory,
 } from "@/lib/types";
 import { extractYouTubeId, getYouTubeEmbedUrl } from "@/lib/youtube";
+import { ElectricaCensoAdminPanel } from "./ElectricaCensoAdminPanel";
 
-type AdminTab = "posts" | "resources" | "videos" | "users";
+type AdminTab = "posts" | "resources" | "videos" | "censo_electrica" | "users";
 
 interface AdminDashboardClientProps {
   currentUser: SafePortalUser;
@@ -48,6 +51,8 @@ interface AdminDashboardClientProps {
   initialResources: PortalResource[];
   initialVideos: PortalVideo[];
   initialUsers: SafePortalUser[];
+  canViewElectricaCenso: boolean;
+  initialElectricaCenso: ElectricaCensoRecord[];
 }
 
 function getScopePublicHref(scope: ContentScope): string {
@@ -68,11 +73,16 @@ export function AdminDashboardClient({
   initialResources,
   initialVideos,
   initialUsers,
+  canViewElectricaCenso,
+  initialElectricaCenso,
 }: AdminDashboardClientProps) {
   const router = useRouter();
   const isSuperAdmin = currentUser.role === "super_admin";
 
   const [activeTab, setActiveTab] = useState<AdminTab>("posts");
+  const [censoCount, setCensoCount] = useState<number>(
+    initialElectricaCenso.length
+  );
   const [scopeFilter, setScopeFilter] = useState<ContentScope | "all">("all");
   const [feedback, setFeedback] = useState<{
     type: "success" | "error";
@@ -557,6 +567,21 @@ export function AdminDashboardClient({
               Videos YouTube ({videos.length})
             </button>
 
+            {canViewElectricaCenso && (
+              <button
+                type="button"
+                onClick={() => setActiveTab("censo_electrica")}
+                className={`inline-flex items-center gap-2 rounded-sm px-4 py-2.5 text-sm font-bold transition-colors ${
+                  activeTab === "censo_electrica"
+                    ? "bg-emerald-700 text-white"
+                    : "border border-emerald-200 bg-emerald-50/70 text-emerald-800 hover:border-emerald-600 hover:bg-emerald-50"
+                }`}
+              >
+                <ClipboardList className="h-4 w-4" />
+                Censo Eléctrica ({censoCount})
+              </button>
+            )}
+
             {isSuperAdmin && (
               <button
                 type="button"
@@ -573,7 +598,9 @@ export function AdminDashboardClient({
             )}
           </div>
 
-          {activeTab !== "users" && allowedScopes.length > 1 && (
+          {activeTab !== "users" &&
+            activeTab !== "censo_electrica" &&
+            allowedScopes.length > 1 && (
             <div className="flex items-center gap-2">
               <label
                 htmlFor="scope-filter"
@@ -1373,6 +1400,13 @@ export function AdminDashboardClient({
               })}
             </div>
           </div>
+        )}
+        {/* ==================== TAB: CENSO ELÉCTRICA ==================== */}
+        {activeTab === "censo_electrica" && canViewElectricaCenso && (
+          <ElectricaCensoAdminPanel
+            initialRecords={initialElectricaCenso}
+            onCountChange={setCensoCount}
+          />
         )}
       </div>
     </div>

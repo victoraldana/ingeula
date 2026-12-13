@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { canManageUsers, getAllowedScopes, getCurrentUser } from "@/lib/auth";
-import { readDatabase, toSafeUser } from "@/lib/db";
+import {
+  canManageScope,
+  canManageUsers,
+  getAllowedScopes,
+  getCurrentUser,
+} from "@/lib/auth";
+import {
+  listElectricaCensoRecords,
+  readDatabase,
+  toSafeUser,
+} from "@/lib/db";
 import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
 
 export const dynamic = "force-dynamic";
@@ -44,6 +53,10 @@ export default async function AdminPage() {
     );
 
   const users = canManageUsers(user) ? db.users.map(toSafeUser) : [];
+  const canViewElectricaCenso = canManageScope(user, "electrica");
+  const electricaCensoRecords = canViewElectricaCenso
+    ? listElectricaCensoRecords()
+    : [];
 
   return (
     <AdminDashboardClient
@@ -53,6 +66,8 @@ export default async function AdminPage() {
       initialResources={resources}
       initialVideos={videos}
       initialUsers={users}
+      canViewElectricaCenso={canViewElectricaCenso}
+      initialElectricaCenso={electricaCensoRecords}
     />
   );
 }

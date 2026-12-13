@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { readDatabase, toSafeUser, verifyPassword } from "@/lib/db";
+import { getUserByEmail, toSafeUser, verifyPassword } from "@/lib/db";
 import {
   createSessionToken,
   getSessionCookieOptions,
@@ -23,8 +23,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const db = readDatabase();
-    const user = db.users.find((u) => u.email.toLowerCase() === email);
+    const user = getUserByEmail(email);
 
     if (!user || !verifyPassword(password, user.passwordHash)) {
       return NextResponse.json(

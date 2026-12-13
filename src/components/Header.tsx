@@ -270,13 +270,24 @@ export function Header() {
                           </p>
                         </div>
                       </Link>
-                      <div className="mt-2.5 flex items-center gap-3 pl-[54px] text-[11px] font-semibold">
+                      <div className="mt-2.5 flex flex-wrap items-center gap-3 pl-[54px] text-[11px] font-semibold">
                         <Link
                           href={`/escuelas/${school.slug}`}
                           className="text-[#0039A6] hover:underline"
                         >
                           Repositorio
                         </Link>
+                        {school.slug === "electrica" && (
+                          <>
+                            <span className="text-slate-300">•</span>
+                            <Link
+                              href="/escuelas/electrica/censo"
+                              className="font-bold text-emerald-700 hover:underline"
+                            >
+                              Censo de Materias
+                            </Link>
+                          </>
+                        )}
                         <span className="text-slate-300">•</span>
                         <Link
                           href={`/escuelas/${school.slug}#planificador-horarios`}

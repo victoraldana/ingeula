@@ -30,6 +30,7 @@ yarn-error.log*
 
 # env files
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -40,5 +41,8 @@ next-env.d.ts
 
 # local runtime data and user uploads (auto-seeded on first run)
 /data/portal-db.json
+/data/ingeula.db
+/data/ingeula.db-wal
+/data/ingeula.db-shm
 /data/uploads/
 /public/uploads/
