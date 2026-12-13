@@ -81,6 +81,7 @@ function createSeedDatabase(): PortalDatabase {
           "mecanica",
           "quimica",
           "geologica",
+          "basica",
         ],
         active: true,
         createdAt: now,
@@ -372,7 +373,7 @@ function seedIfEmpty(sqlite: Database.Database): void {
   writePortalTablesTx(sqlite, createSeedDatabase());
 }
 
-function getSqlite(): Database.Database {
+export function getSqlite(): Database.Database {
   const dbPath = getSqliteDbPath();
 
   if (

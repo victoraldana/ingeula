@@ -239,4 +239,18 @@ D:\ingeula\
       con endpoints `GET /api/admin/electrica/censo` y
       `DELETE /api/admin/electrica/censo/[cedula]`, ranking de demanda por materia
       y electiva, expedientes de alumnos, analiticas y exportacion CSV/Excel.
+- 2026-12-13 (Integracion Completa del Planificador de Horarios FI-ULA / OREFI):
+  * Portado integramente el sistema `planifcadorhorariosula-main` al stack nativo
+    de IngeULA (Next.js 15 App Router + TypeScript + SQLite `better-sqlite3` +
+    autenticacion unificada `ingeula_session` RBAC, sin servidor Python aparte).
+  * Nuevas tablas en `data/ingeula.db`: `schedule_schools` (7 escuelas incluyendo
+    `basica`), `academic_periods` (A-2026 y B-2026), `period_milestones` (19 hitos
+    OREFI), `schedule_courses` (42 materias iniciales de Electrica A-2026) y
+    `schedule_course_blocks`.
+  * Motor de colisiones en servidor portado a `src/lib/horarios-collisions.ts`,
+    acceso SQLite en `src/lib/horarios-db.ts` y APIs REST bajo `/api/horarios/*`.
+  * Nueva ruta publica `/planificador` (`PlanificadorWorkspaceClient.tsx`),
+    activacion en vivo de `SchoolSchedulePlannerSection.tsx` y
+    `SchedulePlannerPreviewSection.tsx`, y nueva pestana "Horarios y OREFI" /
+    "Gestor de Horarios" dentro de `/admin` (`AdminDashboardClient.tsx`).
 ================================================================================

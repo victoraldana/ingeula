@@ -104,7 +104,7 @@ export function Header() {
             <Link href="/tramites-orefi" className="transition-colors hover:text-white">
               OREFI 24/7
             </Link>
-            <Link href="/#herramientas" className="transition-colors hover:text-white">
+            <Link href="/planificador" className="transition-colors hover:text-white">
               Planificador
             </Link>
             <Link href="/#acerca" className="transition-colors hover:text-white">
@@ -164,8 +164,12 @@ export function Header() {
               Trámites OREFI
             </Link>
             <Link
-              href="/#herramientas"
-              className="rounded-sm px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 hover:text-[#0039A6]"
+              href="/planificador"
+              className={`rounded-sm px-4 py-2.5 text-sm font-semibold transition-colors ${
+                pathname.startsWith("/planificador")
+                  ? "bg-[#EBF2FF] text-[#0039A6]"
+                  : "text-slate-800 hover:bg-slate-100 hover:text-[#0039A6]"
+              }`}
             >
               Planificador
             </Link>
@@ -290,7 +294,7 @@ export function Header() {
                         )}
                         <span className="text-slate-300">•</span>
                         <Link
-                          href={`/escuelas/${school.slug}#planificador-horarios`}
+                          href={`/planificador?school=${school.slug}`}
                           className="inline-flex items-center gap-1 text-slate-600 hover:text-[#0039A6]"
                         >
                           <CalendarClock className="h-3 w-3" />
@@ -339,7 +343,7 @@ export function Header() {
                   Trámites OREFI
                 </Link>
                 <Link
-                  href="/#herramientas"
+                  href="/planificador"
                   className="rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
                 >
                   Planificador

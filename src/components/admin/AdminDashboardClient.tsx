@@ -23,6 +23,8 @@ import {
   FileSpreadsheet,
   Image as ImageIcon,
   ClipboardList,
+  CalendarClock,
+  SlidersHorizontal,
 } from "lucide-react";
 import {
   ALL_SCOPES,
@@ -42,7 +44,13 @@ import {
 import { extractYouTubeId, getYouTubeEmbedUrl } from "@/lib/youtube";
 import { ElectricaCensoAdminPanel } from "./ElectricaCensoAdminPanel";
 
-type AdminTab = "posts" | "resources" | "videos" | "censo_electrica" | "users";
+type AdminTab =
+  | "posts"
+  | "resources"
+  | "videos"
+  | "horarios"
+  | "censo_electrica"
+  | "users";
 
 interface AdminDashboardClientProps {
   currentUser: SafePortalUser;
@@ -56,7 +64,9 @@ interface AdminDashboardClientProps {
 }
 
 function getScopePublicHref(scope: ContentScope): string {
-  return scope === "facultad" ? "/#noticias" : `/escuelas/${scope}`;
+  if (scope === "facultad") return "/#noticias";
+  if (scope === "basica") return "/planificador?school=basica";
+  return `/escuelas/${scope}`;
 }
 
 function formatFileSize(bytes?: number): string {
@@ -80,9 +90,16 @@ export function AdminDashboardClient({
   const isSuperAdmin = currentUser.role === "super_admin";
 
   const [activeTab, setActiveTab] = useState<AdminTab>("posts");
+  const [horariosMode, setHorariosMode] = useState<"gestor" | "orefi">("gestor");
   const [censoCount, setCensoCount] = useState<number>(
     initialElectricaCenso.length
   );
+  const scheduleScopes = useMemo(
+    () => allowedScopes.filter((s) => s !== "facultad"),
+    [allowedScopes]
+  );
+  const canManageSchedules = isSuperAdmin || scheduleScopes.length > 0;
+  const defaultScheduleSchool = scheduleScopes[0] || "electrica";
   const [scopeFilter, setScopeFilter] = useState<ContentScope | "all">("all");
   const [feedback, setFeedback] = useState<{
     type: "success" | "error";
@@ -567,6 +584,21 @@ export function AdminDashboardClient({
               Videos YouTube ({videos.length})
             </button>
 
+            {canManageSchedules && (
+              <button
+                type="button"
+                onClick={() => setActiveTab("horarios")}
+                className={`inline-flex items-center gap-2 rounded-sm px-4 py-2.5 text-sm font-bold transition-colors ${
+                  activeTab === "horarios"
+                    ? "bg-[#0039A6] text-white"
+                    : "border border-blue-200 bg-blue-50/70 text-[#0039A6] hover:border-[#0039A6] hover:bg-blue-50"
+                }`}
+              >
+                <CalendarClock className="h-4 w-4" />
+                {isSuperAdmin ? "Horarios y OREFI" : "Gestor de Horarios"}
+              </button>
+            )}
+
             {canViewElectricaCenso && (
               <button
                 type="button"
@@ -600,6 +632,7 @@ export function AdminDashboardClient({
 
           {activeTab !== "users" &&
             activeTab !== "censo_electrica" &&
+            activeTab !== "horarios" &&
             allowedScopes.length > 1 && (
             <div className="flex items-center gap-2">
               <label
@@ -1401,6 +1434,96 @@ export function AdminDashboardClient({
             </div>
           </div>
         )}
+        {/* ==================== TAB: GESTOR DE HORARIOS & OREFI ==================== */}
+        {activeTab === "horarios" && canManageSchedules && (
+          <div className="mt-8 space-y-4">
+            <div className="flex flex-col justify-between gap-4 rounded-md border border-slate-200 bg-white p-5 shadow-sm lg:flex-row lg:items-center">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-sm bg-[#EBF2FF] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0039A6]">
+                    <SlidersHorizontal className="h-3.5 w-3.5" />
+                    Sistema de Horarios · SQLite
+                  </span>
+                </div>
+                <h2 className="mt-2 text-lg font-extrabold text-[#001A4D]">
+                  {horariosMode === "orefi" && isSuperAdmin
+                    ? "Panel OREFI — Períodos Lectivos, Programación Académica y Monitoreo"
+                    : "Gestor de Horarios sin Colisiones por Semestre"}
+                </h2>
+                <p className="mt-1 text-xs text-slate-600">
+                  {horariosMode === "orefi" && isSuperAdmin
+                    ? "Configura períodos lectivos, calendario oficial de hitos, usuarios de secretaría y supervisa las 7 escuelas en tiempo real."
+                    : "Carga, edita, importa masivamente y audita materias por semestre con bloqueo automático de colisiones."}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {isSuperAdmin && (
+                  <div className="inline-flex rounded-sm border border-slate-200 bg-slate-100 p-1">
+                    <button
+                      type="button"
+                      onClick={() => setHorariosMode("gestor")}
+                      className={`rounded-sm px-3 py-1.5 text-xs font-bold transition-colors ${
+                        horariosMode === "gestor"
+                          ? "bg-[#0039A6] text-white"
+                          : "text-slate-700 hover:text-[#001A4D]"
+                      }`}
+                    >
+                      Gestor de Horarios
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setHorariosMode("orefi")}
+                      className={`rounded-sm px-3 py-1.5 text-xs font-bold transition-colors ${
+                        horariosMode === "orefi"
+                          ? "bg-[#001A4D] text-white"
+                          : "text-slate-700 hover:text-[#001A4D]"
+                      }`}
+                    >
+                      Panel OREFI (7 Escuelas)
+                    </button>
+                  </div>
+                )}
+
+                <a
+                  href={
+                    horariosMode === "orefi" && isSuperAdmin
+                      ? "/servicios/horarios/orefi_admin.html"
+                      : `/servicios/horarios/gestor_horarios.html?school=${encodeURIComponent(
+                          defaultScheduleSchool
+                        )}`
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-[#0039A6] hover:text-[#0039A6]"
+                >
+                  Abrir en pantalla completa
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm">
+              <iframe
+                key={horariosMode}
+                src={
+                  horariosMode === "orefi" && isSuperAdmin
+                    ? "/servicios/horarios/orefi_admin.html"
+                    : `/servicios/horarios/gestor_horarios.html?school=${encodeURIComponent(
+                        defaultScheduleSchool
+                      )}`
+                }
+                title={
+                  horariosMode === "orefi" && isSuperAdmin
+                    ? "Panel Administrador OREFI"
+                    : "Gestor de Horarios por Semestre"
+                }
+                className="h-[82vh] min-h-[760px] w-full border-0 bg-slate-100"
+              />
+            </div>
+          </div>
+        )}
+
         {/* ==================== TAB: CENSO ELÉCTRICA ==================== */}
         {activeTab === "censo_electrica" && canViewElectricaCenso && (
           <ElectricaCensoAdminPanel

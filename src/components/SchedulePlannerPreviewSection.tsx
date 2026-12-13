@@ -31,20 +31,26 @@ export function SchedulePlannerPreviewSection() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-sm bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-blue-200">
-              <Sparkles className="h-3.5 w-3.5 text-blue-300" />
-              Herramienta por Escuela · Próximamente
+            <span className="inline-flex items-center gap-2 rounded-sm bg-emerald-500/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-emerald-200 ring-1 ring-emerald-400/30">
+              <Sparkles className="h-3.5 w-3.5 text-emerald-300" />
+              Herramienta Activa · 7 Escuelas
             </span>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Planificador de Horarios y Validador de Prelaciones.
+              Planificador de Horarios y Control de Colisiones.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-blue-100/85">
-              Cuando se publiquen las ofertas de materias con sus horarios, cada escuela
-              dispondrá de su propio planificador para armar un horario preliminar,
-              verificar que no tengas colisiones y comprobar si el sistema de prelaciones
-              te permite cursar cada materia.
+              Arma tu horario preliminar por escuela y período lectivo, verifica al instante
+              que no tengas choques de horario, consulta la programación académica OREFI y
+              descarga tu horario en PDF.
             </p>
           </div>
+          <Link
+            href="/planificador"
+            className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-white px-5 py-3 text-sm font-extrabold text-[#001A4D] shadow-sm transition-colors hover:bg-blue-50"
+          >
+            Abrir Planificador
+            <ArrowRight className="h-4 w-4 text-[#0039A6]" />
+          </Link>
         </div>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -87,23 +93,23 @@ export function SchedulePlannerPreviewSection() {
         <div className="mt-12 rounded-md border border-white/15 bg-white/5 p-6 sm:p-7">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-300">
-                Sección reservada en cada escuela
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">
+                Acceso directo por escuela
               </p>
               <h3 className="mt-1 text-lg font-bold text-white">
-                Ir a la sección de Planificador de Horarios de tu escuela
+                Abre el Planificador de Horarios de tu escuela
               </h3>
             </div>
-            <span className="inline-flex w-fit items-center rounded-sm bg-blue-500/20 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-200">
-              En preparación
+            <span className="inline-flex w-fit items-center rounded-sm bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-200 ring-1 ring-emerald-400/30">
+              Activo · SQLite
             </span>
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-7">
             {ENGINEERING_SCHOOLS.map((school) => (
               <Link
                 key={school.slug}
-                href={`/escuelas/${school.slug}#planificador-horarios`}
+                href={`/planificador?school=${school.slug}`}
                 className="group flex items-center justify-between rounded-sm border border-white/15 bg-[#00143D]/70 px-3.5 py-3 text-left transition-all hover:border-white/50 hover:bg-[#0039A6]"
               >
                 <div>
@@ -117,6 +123,20 @@ export function SchedulePlannerPreviewSection() {
                 <ArrowRight className="h-4 w-4 text-blue-200 transition-transform group-hover:translate-x-0.5 group-hover:text-white" />
               </Link>
             ))}
+            <Link
+              href="/planificador?school=basica"
+              className="group flex items-center justify-between rounded-sm border border-white/15 bg-[#00143D]/70 px-3.5 py-3 text-left transition-all hover:border-white/50 hover:bg-[#0039A6]"
+            >
+              <div>
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-blue-300 group-hover:text-blue-100">
+                  EBI
+                </span>
+                <span className="mt-0.5 block text-sm font-bold text-white">
+                  Básica
+                </span>
+              </div>
+              <ArrowRight className="h-4 w-4 text-blue-200 transition-transform group-hover:translate-x-0.5 group-hover:text-white" />
+            </Link>
           </div>
         </div>
       </div>

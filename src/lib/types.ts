@@ -1,6 +1,6 @@
 import type { SchoolSlug } from "@/data/schools";
 
-export type ContentScope = "facultad" | SchoolSlug;
+export type ContentScope = "facultad" | SchoolSlug | "basica";
 
 export type UserRole = "super_admin" | "school_admin" | "editor";
 
@@ -126,6 +126,7 @@ export const SCOPE_LABELS: Record<ContentScope, string> = {
   mecanica: "Ingeniería Mecánica",
   quimica: "Ingeniería Química",
   geologica: "Ingeniería Geológica",
+  basica: "Escuela Básica de Ingeniería",
 };
 
 export const ALL_SCOPES: ContentScope[] = [
@@ -136,6 +137,7 @@ export const ALL_SCOPES: ContentScope[] = [
   "mecanica",
   "quimica",
   "geologica",
+  "basica",
 ];
 
 export const ROLE_LABELS: Record<UserRole, string> = {

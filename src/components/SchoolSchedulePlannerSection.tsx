@@ -4,23 +4,38 @@ import {
   ShieldCheck,
   GitBranch,
   Layers,
-  Clock,
   CheckCircle2,
   FileCheck2,
   ArrowRight,
+  Sparkles,
+  BookOpen,
 } from "lucide-react";
 import type { EngineeringSchool } from "@/data/schools";
+import { SCHEDULE_ROMAN } from "@/lib/horarios-collisions";
+
+interface SchoolScheduleSummary {
+  activePeriodCode: string | null;
+  activePeriodName: string | null;
+  coursesCount: number;
+  activeSemesters: number;
+  sampleCourses: Array<{ name: string; prof: string; semesterNum: number }>;
+}
 
 interface SchoolSchedulePlannerSectionProps {
   school: EngineeringSchool;
+  scheduleSummary: SchoolScheduleSummary;
 }
-
-const WEEK_DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
-const TIME_BLOCKS = ["07:00 - 09:00", "09:00 - 11:00", "14:00 - 16:00"];
 
 export function SchoolSchedulePlannerSection({
   school,
+  scheduleSummary,
 }: SchoolSchedulePlannerSectionProps) {
+  const plannerHref = scheduleSummary.activePeriodCode
+    ? `/planificador?school=${school.slug}&period=${encodeURIComponent(
+        scheduleSummary.activePeriodCode
+      )}`
+    : `/planificador?school=${school.slug}`;
+
   return (
     <section
       id="planificador-horarios"
@@ -34,9 +49,9 @@ export function SchoolSchedulePlannerSection({
             <CalendarClock className="h-3.5 w-3.5 text-blue-300" />
             <span>Herramienta Estudiantil · {school.code}</span>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-sm bg-amber-400/20 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-200 ring-1 ring-amber-300/30">
-            <Clock className="h-3 w-3" />
-            Próximamente · Sección reservada
+          <span className="inline-flex items-center gap-1.5 rounded-sm bg-emerald-400/20 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-emerald-200 ring-1 ring-emerald-300/35">
+            <Sparkles className="h-3 w-3" />
+            Activo · {scheduleSummary.activePeriodCode || "SQLite"}
           </span>
         </div>
 
@@ -47,13 +62,31 @@ export function SchoolSchedulePlannerSection({
           Planificador de Horarios — {school.name}
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-blue-100/85">
-          Espacio reservado para que, cuando se publique la oferta de materias de{" "}
-          <strong className="font-semibold text-white">{school.code}</strong> con sus
-          horarios, puedas armar tu horario preliminar antes de inscribirte.
+          Arma tu horario preliminar de{" "}
+          <strong className="font-semibold text-white">{school.code}</strong>{" "}
+          con detección automática de colisiones, consulta la oferta académica del
+          período y exporta tu horario en PDF.
         </p>
+
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <Link
+            href={plannerHref}
+            className="inline-flex items-center gap-2 rounded-sm bg-white px-5 py-2.5 text-sm font-extrabold text-[#001A4D] shadow-sm transition-colors hover:bg-blue-50"
+          >
+            Abrir Planificador de Horarios
+            <ArrowRight className="h-4 w-4 text-[#0039A6]" />
+          </Link>
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-blue-100 transition-colors hover:bg-white/20 hover:text-white"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Coordinación / Secretaría · Gestionar Oferta
+          </Link>
+        </div>
       </div>
 
-      {/* Planned Features Grid */}
+      {/* Live Status & Features */}
       <div className="p-6 sm:p-7">
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="rounded-md border border-slate-200 bg-white p-4">
@@ -61,24 +94,37 @@ export function SchoolSchedulePlannerSection({
               <Layers className="h-4 w-4" />
             </div>
             <h3 className="mt-3 text-sm font-bold text-[#001A4D]">
-              Oferta de Materias {school.code}
+              Oferta Cargada ({scheduleSummary.activePeriodCode || "Actual"})
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-              Selección de asignaturas y secciones ofertadas para el período académico con
-              sus bloques horarios oficiales.
+              {scheduleSummary.coursesCount > 0 ? (
+                <>
+                  <strong className="text-[#0039A6]">
+                    {scheduleSummary.coursesCount} asignaturas
+                  </strong>{" "}
+                  distribuidas en{" "}
+                  <strong>{scheduleSummary.activeSemesters} semestres</strong> listas para
+                  planificar.
+                </>
+              ) : (
+                <>
+                  Módulo activo. La coordinación de {school.code} puede cargar la oferta
+                  del período desde el Panel Administrador.
+                </>
+              )}
             </p>
           </div>
 
           <div className="rounded-md border border-slate-200 bg-white p-4">
-            <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-[#EBF2FF] text-[#0039A6]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-emerald-50 text-emerald-700">
               <ShieldCheck className="h-4 w-4" />
             </div>
             <h3 className="mt-3 text-sm font-bold text-[#001A4D]">
               Control de Colisiones
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-              Verificación automática de que no existan choques de horario entre clases,
-              prácticas y laboratorios al armar tu borrador.
+              Verificación automática de choques de horario entre materias, profesores y
+              aulas tanto para estudiantes como para secretarías.
             </p>
           </div>
 
@@ -87,80 +133,72 @@ export function SchoolSchedulePlannerSection({
               <GitBranch className="h-4 w-4" />
             </div>
             <h3 className="mt-3 text-sm font-bold text-[#001A4D]">
-              Sistema de Prelaciones
+              Exportación a PDF
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-              Validación contra el pensum de {school.shortName} para confirmar si cumples
-              con las prelaciones requeridas para cursar cada materia.
+              Descarga tu horario armado en formato PDF listo para consultar durante tus
+              inscripciones en ULA-SIRE.
             </p>
           </div>
         </div>
 
-        {/* Non-interactive Blueprint Preview */}
-        <div className="mt-6 rounded-md border border-dashed border-[#0039A6]/30 bg-white p-5">
+        {/* Live Offered Courses Snapshot */}
+        <div className="mt-6 rounded-md border border-[#0039A6]/20 bg-white p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0039A6]">
-                Estructura Planificada · Horario Preliminar ({school.code})
+                Estado en Vivo · {scheduleSummary.activePeriodName || "Base de Datos SQLite"} ({school.code})
               </p>
               <p className="mt-0.5 text-xs text-slate-500">
-                Módulo en fase de diseño — aún no activo para selección de materias.
+                {scheduleSummary.coursesCount > 0
+                  ? "Vista rápida de asignaturas disponibles en el planificador interactivo:"
+                  : "Aún no hay materias cargadas para este período en esta escuela."}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
               <span className="inline-flex items-center gap-1 rounded-sm bg-emerald-50 px-2 py-0.5 text-emerald-700 ring-1 ring-emerald-200">
-                <CheckCircle2 className="h-3 w-3" />0 colisiones
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-sm bg-[#EBF2FF] px-2 py-0.5 text-[#0039A6] ring-1 ring-[#0039A6]/15">
-                <GitBranch className="h-3 w-3" />
-                Prelaciones OK
+                <CheckCircle2 className="h-3 w-3" />
+                Motor anticolisiones activo
               </span>
             </div>
           </div>
 
-          <div className="mt-4 overflow-x-auto">
-            <div className="min-w-[540px]">
-              <div className="grid grid-cols-6 gap-1.5 text-center text-[11px] font-bold text-slate-500">
-                <div className="rounded bg-slate-50 py-1.5">Bloque</div>
-                {WEEK_DAYS.map((day) => (
-                  <div key={day} className="rounded bg-slate-50 py-1.5 text-[#001A4D]">
-                    {day}
+          {scheduleSummary.sampleCourses.length > 0 ? (
+            <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+              {scheduleSummary.sampleCourses.map((c, idx) => (
+                <div
+                  key={`${c.name}-${idx}`}
+                  className="flex items-start justify-between gap-2 rounded-sm border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-xs"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate font-bold text-[#001A4D]">{c.name}</p>
+                    <p className="mt-0.5 truncate text-[11px] text-slate-500">
+                      Prof. {c.prof}
+                    </p>
                   </div>
-                ))}
-              </div>
-              <div className="mt-1.5 space-y-1.5">
-                {TIME_BLOCKS.map((block, rowIdx) => (
-                  <div
-                    key={block}
-                    className="grid grid-cols-6 gap-1.5 text-[11px]"
-                  >
-                    <div className="flex items-center justify-center rounded border border-slate-100 bg-slate-50/70 px-1 py-2.5 font-semibold text-slate-500">
-                      {block}
-                    </div>
-                    {WEEK_DAYS.map((day, colIdx) => {
-                      const showSampleSlot =
-                        (rowIdx === 0 && (colIdx === 0 || colIdx === 2)) ||
-                        (rowIdx === 1 && (colIdx === 1 || colIdx === 3)) ||
-                        (rowIdx === 2 && colIdx === 4);
-
-                      return (
-                        <div
-                          key={`${block}-${day}`}
-                          className={`flex items-center justify-center rounded border px-2 py-2.5 text-center ${
-                            showSampleSlot
-                              ? "border-[#0039A6]/25 bg-[#EBF2FF]/70 font-semibold text-[#0039A6]"
-                              : "border-dashed border-slate-200 bg-slate-50/30 text-slate-300"
-                          }`}
-                        >
-                          {showSampleSlot ? "Materia (Próx.)" : "—"}
-                        </div>
-                      );
-                    })}
-                  </div>
-                ))}
-              </div>
+                  <span className="shrink-0 rounded-sm bg-[#EBF2FF] px-2 py-0.5 font-mono text-[10px] font-bold text-[#0039A6]">
+                    Sem. {SCHEDULE_ROMAN[c.semesterNum - 1] || c.semesterNum}
+                  </span>
+                </div>
+              ))}
             </div>
-          </div>
+          ) : (
+            <div className="mt-4 flex flex-col items-start justify-between gap-3 rounded-sm border border-dashed border-slate-200 bg-slate-50/70 p-4 text-xs text-slate-600 sm:flex-row sm:items-center">
+              <div className="flex items-center gap-2.5">
+                <BookOpen className="h-4 w-4 shrink-0 text-[#0039A6]" />
+                <span>
+                  El planificador está habilitado. Puedes explorar el calendario OREFI o
+                  cambiar de período/escuela dentro de la herramienta.
+                </span>
+              </div>
+              <Link
+                href={plannerHref}
+                className="shrink-0 font-bold text-[#0039A6] hover:underline"
+              >
+                Abrir herramienta →
+              </Link>
+            </div>
+          )}
 
           <div className="mt-4 flex flex-col justify-between gap-3 border-t border-slate-100 pt-4 text-xs text-slate-600 sm:flex-row sm:items-center">
             <p>

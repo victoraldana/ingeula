@@ -96,11 +96,64 @@ sqlite.exec(`
     updated_at TEXT NOT NULL
   );
 
+  CREATE TABLE IF NOT EXISTS schedule_schools (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    short_name TEXT NOT NULL,
+    icon TEXT NOT NULL DEFAULT 'fa-school',
+    color TEXT NOT NULL DEFAULT '#003366',
+    semesters_count INTEGER NOT NULL DEFAULT 10,
+    has_flowchart INTEGER NOT NULL DEFAULT 0
+  );
+
+  CREATE TABLE IF NOT EXISTS academic_periods (
+    code TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'planning' CHECK (status IN ('planning', 'active', 'closed')),
+    planning_start TEXT NOT NULL DEFAULT '',
+    planning_end TEXT NOT NULL DEFAULT '',
+    classes_start TEXT NOT NULL DEFAULT '',
+    classes_end TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS period_milestones (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    period_code TEXT NOT NULL REFERENCES academic_periods(code) ON DELETE CASCADE,
+    position INTEGER NOT NULL DEFAULT 0,
+    description TEXT NOT NULL,
+    start_date TEXT NOT NULL DEFAULT '',
+    end_date TEXT NOT NULL DEFAULT '',
+    highlight INTEGER NOT NULL DEFAULT 0
+  );
+
+  CREATE TABLE IF NOT EXISTS schedule_courses (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    school_id TEXT NOT NULL REFERENCES schedule_schools(id) ON DELETE CASCADE,
+    period_code TEXT NOT NULL REFERENCES academic_periods(code) ON DELETE CASCADE,
+    semester_num INTEGER NOT NULL CHECK (semester_num BETWEEN 1 AND 10),
+    name TEXT NOT NULL,
+    prof TEXT NOT NULL DEFAULT 'Por asignar',
+    created_at TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS schedule_course_blocks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    course_id INTEGER NOT NULL REFERENCES schedule_courses(id) ON DELETE CASCADE,
+    day INTEGER NOT NULL CHECK (day BETWEEN 1 AND 6),
+    start_hour INTEGER NOT NULL CHECK (start_hour BETWEEN 7 AND 20),
+    end_hour INTEGER NOT NULL CHECK (end_hour BETWEEN 8 AND 21 AND end_hour > start_hour),
+    location TEXT NOT NULL DEFAULT ''
+  );
+
   CREATE INDEX IF NOT EXISTS idx_posts_scope ON posts(scope, pinned DESC, created_at DESC);
   CREATE INDEX IF NOT EXISTS idx_resources_scope ON resources(scope, created_at DESC);
   CREATE INDEX IF NOT EXISTS idx_videos_scope ON videos(scope, created_at DESC);
   CREATE INDEX IF NOT EXISTS idx_censo_semestre ON electrica_censo(semestre);
   CREATE INDEX IF NOT EXISTS idx_censo_updated ON electrica_censo(updated_at DESC);
+  CREATE INDEX IF NOT EXISTS idx_period_milestones_code ON period_milestones(period_code, position);
+  CREATE INDEX IF NOT EXISTS idx_sched_courses_school_period_sem ON schedule_courses(school_id, period_code, semester_num);
+  CREATE INDEX IF NOT EXISTS idx_sched_blocks_course ON schedule_course_blocks(course_id, day, start_hour);
 `);
 
 const userCount = sqlite.prepare("SELECT COUNT(*) AS count FROM users").get().count;
@@ -133,7 +186,7 @@ if (userCount === 0) {
           email: "admin@ingeula.org",
           passwordHash: hashPassword(superAdminPassword),
           role: "super_admin",
-          assignedScopes: ["facultad", "sistemas", "electrica", "civil", "mecanica", "quimica", "geologica"],
+          assignedScopes: ["facultad", "sistemas", "electrica", "civil", "mecanica", "quimica", "geologica", "basica"],
           active: true,
           createdAt: now,
         },
@@ -300,6 +353,9 @@ const stats = {
   resources: sqlite.prepare("SELECT COUNT(*) AS c FROM resources").get().c,
   videos: sqlite.prepare("SELECT COUNT(*) AS c FROM videos").get().c,
   electrica_censo: sqlite.prepare("SELECT COUNT(*) AS c FROM electrica_censo").get().c,
+  schedule_schools: sqlite.prepare("SELECT COUNT(*) AS c FROM schedule_schools").get().c,
+  academic_periods: sqlite.prepare("SELECT COUNT(*) AS c FROM academic_periods").get().c,
+  schedule_courses: sqlite.prepare("SELECT COUNT(*) AS c FROM schedule_courses").get().c,
 };
 
 sqlite.close();

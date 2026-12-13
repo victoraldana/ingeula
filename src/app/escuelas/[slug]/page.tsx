@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { ENGINEERING_SCHOOLS, getSchoolBySlug } from "@/data/schools";
 import { getScopeContent } from "@/lib/db";
+import { getSchoolActiveScheduleSummary } from "@/lib/horarios-db";
 import { SchoolDynamicContent } from "@/components/SchoolDynamicContent";
 import { SchoolSchedulePlannerSection } from "@/components/SchoolSchedulePlannerSection";
 import { ElectricaCensoBanner } from "@/components/ElectricaCensoBanner";
@@ -55,6 +56,14 @@ export default async function SchoolDetailPage({ params }: SchoolPageProps) {
 
   const otherSchools = ENGINEERING_SCHOOLS.filter((s) => s.slug !== school.slug);
   const { posts, resources, videos } = getScopeContent(school.slug);
+  const rawSummary = getSchoolActiveScheduleSummary(school.slug);
+  const scheduleSummary = {
+    activePeriodCode: rawSummary.preferredPeriod?.code || null,
+    activePeriodName: rawSummary.preferredPeriod?.name || null,
+    coursesCount: rawSummary.coursesCount,
+    activeSemesters: rawSummary.activeSemesters,
+    sampleCourses: rawSummary.sampleCourses,
+  };
 
   return (
     <div>
@@ -149,7 +158,7 @@ export default async function SchoolDetailPage({ params }: SchoolPageProps) {
             className="inline-flex items-center gap-1.5 rounded-sm bg-[#EBF2FF] px-3 py-1.5 text-[#0039A6] ring-1 ring-[#0039A6]/20 transition-colors hover:bg-[#0039A6] hover:text-white"
           >
             <CalendarClock className="h-3.5 w-3.5" />
-            Planificador de Horarios (Próx.)
+            Planificador de Horarios (Activo)
           </a>
           <a
             href="#informacion-escuela"
@@ -184,7 +193,10 @@ export default async function SchoolDetailPage({ params }: SchoolPageProps) {
             </div>
 
             {/* Dedicated Schedule & Prerequisite Planner Section for this School */}
-            <SchoolSchedulePlannerSection school={school} />
+            <SchoolSchedulePlannerSection
+              school={school}
+              scheduleSummary={scheduleSummary}
+            />
 
             {/* Reference School Info */}
             <div id="informacion-escuela" className="scroll-mt-28 space-y-10">

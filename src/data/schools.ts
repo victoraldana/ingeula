@@ -83,7 +83,7 @@ export const ENGINEERING_SCHOOLS: EngineeringSchool[] = [
       {
         title: "Planificador de Horarios y Prelaciones",
         description: "Armado de horario preliminar con la oferta de EIS, detección de colisiones y chequeo de prelaciones.",
-        status: "Próximamente",
+        status: "Activo",
       },
       {
         title: "Repositorio de Flujogramas y Guías",
@@ -148,7 +148,7 @@ export const ENGINEERING_SCHOOLS: EngineeringSchool[] = [
       {
         title: "Planificador de Horarios y Prelaciones",
         description: "Armado de horario preliminar con la oferta de EIE, control de choques y validación de prelaciones.",
-        status: "Próximamente",
+        status: "Activo",
       },
       {
         title: "Solicitudes OREFI de Eléctrica",
@@ -203,7 +203,7 @@ export const ENGINEERING_SCHOOLS: EngineeringSchool[] = [
       {
         title: "Planificador de Horarios y Prelaciones",
         description: "Armado de horario preliminar con la oferta de EIC, control de colisiones y chequeo de prelaciones.",
-        status: "Próximamente",
+        status: "Activo",
       },
       {
         title: "Flujogramas, Normas y Material de Apoyo",
@@ -263,7 +263,7 @@ export const ENGINEERING_SCHOOLS: EngineeringSchool[] = [
       {
         title: "Planificador de Horarios y Prelaciones",
         description: "Armado de horario preliminar con la oferta de EIM, detección de choques y validación de prelaciones.",
-        status: "Próximamente",
+        status: "Activo",
       },
       {
         title: "Repositorio de Flujogramas y Guías",
@@ -323,7 +323,7 @@ export const ENGINEERING_SCHOOLS: EngineeringSchool[] = [
       {
         title: "Planificador de Horarios y Prelaciones",
         description: "Armado de horario preliminar con la oferta de EIQ, control de colisiones y validación de prelaciones.",
-        status: "Próximamente",
+        status: "Activo",
       },
       {
         title: "Flujogramas y Guías de Procesos",
@@ -383,7 +383,7 @@ export const ENGINEERING_SCHOOLS: EngineeringSchool[] = [
       {
         title: "Planificador de Horarios y Prelaciones",
         description: "Armado de horario preliminar con la oferta de EIG, detección de choques y chequeo de prelaciones.",
-        status: "Próximamente",
+        status: "Activo",
       },
       {
         title: "Flujogramas, Mapas y Guías de Campo",
