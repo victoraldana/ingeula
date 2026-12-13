@@ -17,9 +17,14 @@ import {
 } from "lucide-react";
 import { ENGINEERING_SCHOOLS, getSchoolBySlug } from "@/data/schools";
 import { getScopeContent } from "@/lib/db";
-import { getSchoolActiveScheduleSummary } from "@/lib/horarios-db";
+import {
+  buildScheduleResponse,
+  getScheduleSchool,
+  getSchoolActiveScheduleSummary,
+  listAcademicPeriods,
+} from "@/lib/horarios-db";
 import { SchoolDynamicContent } from "@/components/SchoolDynamicContent";
-import { SchoolSchedulePlannerSection } from "@/components/SchoolSchedulePlannerSection";
+import { StudentSchedulePlannerClient } from "@/components/StudentSchedulePlannerClient";
 import { ElectricaCensoBanner } from "@/components/ElectricaCensoBanner";
 
 export const dynamic = "force-dynamic";
@@ -57,13 +62,22 @@ export default async function SchoolDetailPage({ params }: SchoolPageProps) {
   const otherSchools = ENGINEERING_SCHOOLS.filter((s) => s.slug !== school.slug);
   const { posts, resources, videos } = getScopeContent(school.slug);
   const rawSummary = getSchoolActiveScheduleSummary(school.slug);
-  const scheduleSummary = {
-    activePeriodCode: rawSummary.preferredPeriod?.code || null,
-    activePeriodName: rawSummary.preferredPeriod?.name || null,
-    coursesCount: rawSummary.coursesCount,
-    activeSemesters: rawSummary.activeSemesters,
-    sampleCourses: rawSummary.sampleCourses,
+  const schedulePeriods = listAcademicPeriods();
+  const scheduleSchool = getScheduleSchool(school.slug) || {
+    id: school.slug,
+    name: school.name,
+    shortName: school.shortName,
+    icon: "fa-school",
+    color: school.accentColor,
+    semestersCount: 10,
+    hasFlowchart: school.slug === "electrica",
   };
+  const preferredPeriodCode =
+    rawSummary.preferredPeriod?.code || schedulePeriods[0]?.code || "A-2026";
+  const initialSchedule = buildScheduleResponse(
+    scheduleSchool,
+    preferredPeriodCode
+  );
 
   return (
     <div>
@@ -191,12 +205,6 @@ export default async function SchoolDetailPage({ params }: SchoolPageProps) {
                 videos={videos}
               />
             </div>
-
-            {/* Dedicated Schedule & Prerequisite Planner Section for this School */}
-            <SchoolSchedulePlannerSection
-              school={school}
-              scheduleSummary={scheduleSummary}
-            />
 
             {/* Reference School Info */}
             <div id="informacion-escuela" className="scroll-mt-28 space-y-10">
@@ -353,6 +361,22 @@ export default async function SchoolDetailPage({ params }: SchoolPageProps) {
               </div>
             </div>
           </aside>
+        </div>
+      </section>
+
+      {/* Native Full-Width Student Schedule Planner for this School */}
+      <section
+        id="planificador-horarios"
+        className="scroll-mt-24 border-t border-slate-200 bg-[#F4F7FB] py-14 lg:py-16"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <StudentSchedulePlannerClient
+            school={scheduleSchool}
+            periods={schedulePeriods}
+            initialPeriodCode={preferredPeriodCode}
+            initialSchedule={initialSchedule}
+            embedded
+          />
         </div>
       </section>
     </div>

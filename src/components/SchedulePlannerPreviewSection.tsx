@@ -109,7 +109,7 @@ export function SchedulePlannerPreviewSection() {
             {ENGINEERING_SCHOOLS.map((school) => (
               <Link
                 key={school.slug}
-                href={`/planificador?school=${school.slug}`}
+                href={`/escuelas/${school.slug}#planificador-horarios`}
                 className="group flex items-center justify-between rounded-sm border border-white/15 bg-[#00143D]/70 px-3.5 py-3 text-left transition-all hover:border-white/50 hover:bg-[#0039A6]"
               >
                 <div>

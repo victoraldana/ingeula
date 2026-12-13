@@ -12,6 +12,10 @@ import {
   readDatabase,
   toSafeUser,
 } from "@/lib/db";
+import {
+  listAcademicPeriods,
+  listScheduleSchools,
+} from "@/lib/horarios-db";
 import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
 
 export const dynamic = "force-dynamic";
@@ -62,6 +66,15 @@ export default async function AdminPage() {
     ? getElectricaCensoAllowEdit()
     : false;
 
+  const allScheduleSchools = listScheduleSchools();
+  const allowedScheduleSchools =
+    user.role === "super_admin"
+      ? allScheduleSchools
+      : allScheduleSchools.filter((s) =>
+          allowedSet.has(s.id as (typeof allowedScopes)[number])
+        );
+  const academicPeriods = listAcademicPeriods();
+
   return (
     <AdminDashboardClient
       currentUser={user}
@@ -73,6 +86,8 @@ export default async function AdminPage() {
       canViewElectricaCenso={canViewElectricaCenso}
       initialElectricaCenso={electricaCensoRecords}
       initialElectricaAllowEdit={electricaCensoAllowEdit}
+      allowedScheduleSchools={allowedScheduleSchools}
+      initialAcademicPeriods={academicPeriods}
     />
   );
 }

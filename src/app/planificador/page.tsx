@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { PlanificadorWorkspaceClient } from "@/components/PlanificadorWorkspaceClient";
+import Link from "next/link";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { StudentSchedulePlannerClient } from "@/components/StudentSchedulePlannerClient";
 import {
+  buildScheduleResponse,
   listAcademicPeriods,
   listScheduleSchools,
 } from "@/lib/horarios-db";
@@ -35,18 +38,41 @@ export default async function PlanificadorPage({
       : defaultPeriod;
 
   const schools = listScheduleSchools(requestedPeriod);
+  const selectedSchool =
+    schools.find((s) => s.id === params.school) ||
+    schools.find((s) => s.id === "electrica") ||
+    schools[0];
 
-  const requestedSchool =
-    params.school && schools.some((s) => s.id === params.school)
-      ? params.school
-      : "electrica";
+  const initialSchedule = buildScheduleResponse(selectedSchool, requestedPeriod);
 
   return (
-    <PlanificadorWorkspaceClient
-      schools={schools}
-      periods={periods}
-      initialSchoolId={requestedSchool}
-      initialPeriodCode={requestedPeriod}
-    />
+    <div className="min-h-[calc(100vh-140px)] bg-[#F4F7FB] py-8 lg:py-10">
+      <div className="mx-auto max-w-7xl space-y-5 px-4 sm:px-6 lg:px-8">
+        <div className="no-print flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/escuelas"
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#0039A6] hover:text-[#001A4D]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Directorio de Escuelas FI-ULA
+          </Link>
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-[#0039A6] hover:text-[#0039A6]"
+          >
+            <ShieldCheck className="h-3.5 w-3.5 text-[#0039A6]" />
+            Gestionar Oferta (Admin)
+          </Link>
+        </div>
+
+        <StudentSchedulePlannerClient
+          school={selectedSchool}
+          periods={periods}
+          initialPeriodCode={requestedPeriod}
+          initialSchedule={initialSchedule}
+          allSchools={schools}
+        />
+      </div>
+    </div>
   );
 }

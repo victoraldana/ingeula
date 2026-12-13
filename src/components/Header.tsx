@@ -294,7 +294,7 @@ export function Header() {
                         )}
                         <span className="text-slate-300">•</span>
                         <Link
-                          href={`/planificador?school=${school.slug}`}
+                          href={`/escuelas/${school.slug}#planificador-horarios`}
                           className="inline-flex items-center gap-1 text-slate-600 hover:text-[#0039A6]"
                         >
                           <CalendarClock className="h-3 w-3" />
